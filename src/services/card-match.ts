@@ -1,34 +1,28 @@
 /**
- * API.IR TypeScript SDK — تطبیق کد ملی با کارت بانکی
- * سرویس CardMatch: تطبیق کد ملی با شماره کارت بانکی
+ * API.IR TypeScript SDK
+ * تطبیق کد ملی با کارت بانکی
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/CardMatch";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
 /**
- * تطبیق کد ملی با کارت بانکی
- *
- * با وب سرویس تطبیق کد ملی با کارت بانکی می توانید از دریافت صحیح کارت ملی متعلق به مشتری مطمئن شوید
+ * اطمینان از تعلق کارت بانکی به کد ملی مشتری
  *
  * @param nationalCode کد ملی
- * @param birthDate تاریخ تولد به فرمت : 1370/1/1
- * @param cardNumber شماره کارت بانکی
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع boolean است
+ * @param birthDate تاریخ تولد شمسی با قالب 1370/1/1
+ * @param cardNumber شماره کارت بانکی ۱۶ رقمی
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns مقدار data برابر true یعنی تطابق دارد
  */
-export async function cardMatch(
+export function cardMatch(
   nationalCode: string,
   birthDate: string,
   cardNumber: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<boolean>> {
   return request<boolean>(URL, { nationalCode, birthDate, cardNumber }, timeout);
 }

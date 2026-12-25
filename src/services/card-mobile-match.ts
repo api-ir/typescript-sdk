@@ -1,32 +1,26 @@
 /**
- * API.IR TypeScript SDK — تطبیق کارت بانکی با موبایل
- * سرویس CardMobileMatch: تطبیق شماره موبایل با کارت بانکی
+ * API.IR TypeScript SDK
+ * تطبیق کارت بانکی با موبایل
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/CardMobileMatch";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
 /**
- * تطبیق کارت بانکی با موبایل
+ * اطمینان از تعلق کارت بانکی به شماره موبایل مشتری
  *
- * با وب سرویس تطبیق موبایل با کارت بانکی می توانید از دریافت صحیح کارت ملی متعلق به مشتری مطمئن شوید.
- *
- * @param mobile موبایل با فرمت 09120001111
- * @param cardNumber شماره کارت بانکی
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع boolean است
+ * @param mobile شماره موبایل با قالب 09120001111
+ * @param cardNumber شماره کارت بانکی ۱۶ رقمی
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns مقدار data برابر true یعنی تطابق دارد
  */
-export async function cardMobileMatch(
+export function cardMobileMatch(
   mobile: string,
   cardNumber: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<boolean>> {
   return request<boolean>(URL, { mobile, cardNumber }, timeout);
 }

@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — استعلام رنگ چک صیادی
- * سرویس ChequeColor: رنگ چک صیادی صادرکننده
+ * API.IR TypeScript SDK
+ * استعلام رنگ چک صیادی
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/ChequeColor";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی استعلام رنگ چک صیادی */
 export interface ChequeColorRes {
   /** کد رنگ چک */
   chequeColor: string | null;
@@ -21,19 +18,17 @@ export interface ChequeColorRes {
 }
 
 /**
- * استعلام رنگ چک صیادی
- *
- * سرویس «استعلام رنگ چک» به شما کمک می‌کند قبل از دریافت چک، از اعتبار مالی صادرکننده مطمئن شوید. با یک استعلام ساده و سریع، وضعیت چک به‌صورت رنگی و کاملاً قابل‌فهم نمایش داده می‌شود و میزان ریسک معامله را مشخص می‌کند. این سرویس ابزاری هوشمند برای کاهش خطرات مالی، افزایش اطمینان در معاملات و تصمیم‌گیری آگاهانه‌تر در کسب‌وکار شماست.
+ * استعلام رنگ چک صیادی برای سنجش ریسک معامله
  *
  * @param nationalCode کد ملی یا شناسه ملی
- * @param isCompany حقوقی یا حقیقی (پیش‌فرض false)
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع ChequeColorRes است
+ * @param isCompany شخص حقوقی true و شخص حقیقی false
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.chequeColor
  */
-export async function chequeColor(
+export function chequeColor(
   nationalCode: string,
-  isCompany = false,
-  timeout: number = DEFAULT_TIMEOUT,
+  isCompany: boolean,
+  timeout?: number,
 ): Promise<ApiResult<ChequeColorRes>> {
   return request<ChequeColorRes>(URL, { nationalCode, isCompany }, timeout);
 }

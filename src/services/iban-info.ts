@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — استعلام نام دارنده شبا
- * سرویس IbanInfo: نام شخص، نام بانک و وضعیت فعال بودن شبا
+ * API.IR TypeScript SDK
+ * استعلام نام دارنده شبا
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/IbanInfo";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی استعلام نام دارنده شبا */
 export interface IbanInfoRes {
   /** نام */
   name: string | null;
@@ -23,17 +20,15 @@ export interface IbanInfoRes {
 }
 
 /**
- * استعلام نام دارنده شبا
+ * استعلام نام شخص، نام بانک و فعال بودن شبا
  *
- * با این وب سرویس می توانید نام شخص و نام بانک و وضعیت فعال بودن شبا بانکی را استعلام نمایید
- *
- * @param iban شماره شبا 26 رقمی به فرمت IR000000000000000000000000
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع IbanInfoRes است
+ * @param iban شماره شبا ۲۶ نویسه‌ای با پیشوند IR
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.name
  */
-export async function ibanInfo(
+export function ibanInfo(
   iban: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<IbanInfoRes>> {
   return request<IbanInfoRes>(URL, { iban }, timeout);
 }

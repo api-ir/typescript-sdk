@@ -1,6 +1,6 @@
 /**
- * API.IR TypeScript SDK — نقطه‌ی ورود
- * export همه‌ی سرویس‌ها، اینترفیس‌ها، تنظیمات و قالب خروجی
+ * API.IR TypeScript SDK
+ * نقطه‌ی ورود؛ export همه‌ی سرویس‌ها، تایپ‌ها، تنظیمات و قالب خروجی
  *
  * @see https://api.ir
  */
@@ -23,10 +23,12 @@ export * from "./services/call-otp.js";
 export * from "./services/call-otp-alt.js";
 export * from "./services/sms-otp.js";
 export * from "./services/send-sms.js";
-export * from "./services/video-verify-speech-text.js";
 export * from "./services/video-verify.js";
 export * from "./services/enamad.js";
+export * from "./services/educational-exemption.js";
 export * from "./services/is-holiday.js";
+export * from "./services/vehicle-info-otp.js";
+export * from "./services/vehicle-info.js";
 export * from "./services/wallpaper.js";
 export * from "./services/ip-location.js";
 export * from "./services/check-email.js";
@@ -60,13 +62,14 @@ export * from "./services/medical-license.js";
 export * from "./services/active-loans.js";
 export * from "./services/passport-status.js";
 export * from "./services/driving-score.js";
-export * from "./services/driving-lisense.js";
 export * from "./services/driving-license.js";
 export * from "./services/military-status.js";
+export * from "./services/active-plates-pro.js";
 export * from "./services/active-plates.js";
 export * from "./services/plate-history.js";
-export * from "./services/vehicle-card.js";
-export * from "./services/vehicle-info.js";
+export * from "./services/vehicle-document.js";
+export * from "./services/technical-inspection.js";
+export * from "./services/vehicle-violation-summary.js";
 export * from "./services/vehicle-violation.js";
 export * from "./services/nationality-status.js";
 export * from "./services/watter-bill.js";
@@ -75,3 +78,5 @@ export * from "./services/gas-bill.js";
 export * from "./services/gas-bill-info.js";
 export * from "./services/power-bill.js";
 export * from "./services/power-bill-info.js";
+export * from "./services/mobile-bill.js";
+export * from "./services/tel-bill.js";

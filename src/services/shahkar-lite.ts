@@ -1,32 +1,26 @@
 /**
- * API.IR TypeScript SDK — احراز هویت شاهکار Lite
- * سرویس ShahkarLite: نسخه سبک شاهکار مناسب کسب‌وکارهای کوچک
+ * API.IR TypeScript SDK
+ * احراز هویت شاهکار Lite
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/ShahkarLite";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
 /**
- * احراز هویت شاهکار Lite
- *
- * این وب سرویس نسخه Lite وب سرویس شاهکار است. شاهکار تطبیق کد ملی با شماره موبایل را استعلام می کند. تفاوت آن به نسخه اصلی شاهکار در قیمت و نوع ارسال دیتا است. در نسخه اصلی شاهکار دیتا به صورت رمز شده استعلام می گردد. این نسخه مناسب کسب و کار های کوچک می باشد.
+ * نسخه Lite شاهکار؛ تطبیق کد ملی با موبایل، مناسب کسب‌وکارهای کوچک
  *
  * @param nationalCode کد ملی
- * @param mobile موبایل با فرمت 09120001111
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع boolean است
+ * @param mobile شماره موبایل با قالب 09120001111
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns مقدار data برابر true یعنی تطابق دارد
  */
-export async function shahkarLite(
+export function shahkarLite(
   nationalCode: string,
   mobile: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<boolean>> {
   return request<boolean>(URL, { nationalCode, mobile }, timeout);
 }

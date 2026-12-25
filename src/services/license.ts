@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — استعلام اعتبار مجوز شغلی
- * سرویس License: اعتبار مجوز شغلی (پروانه کسب)
+ * API.IR TypeScript SDK
+ * استعلام اعتبار مجوز شغلی
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/License";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی استعلام اعتبار مجوز شغلی */
 export interface LicenseRes {
   /** عنوان مجوز */
   title: string | null;
@@ -30,7 +27,7 @@ export interface LicenseRes {
   phone: string | null;
   /** تاریخ صدور */
   issueDate: string | null;
-  /** تاریخ انقضاء< */
+  /** تاریخ انقضاء */
   expireDate: string | null;
   /** استان */
   province: string | null;
@@ -43,17 +40,15 @@ export interface LicenseRes {
 }
 
 /**
- * استعلام اعتبار مجوز شغلی
- *
- * با این وب سرویس می توانید اعتبار مجوز شغلی (پروانه کسب) شخصی یا شرکتی را استعلام بگیرید و از معتبر بودن مجوز صنفی اطمینان حاصل نمایید.
+ * استعلام اعتبار مجوز شغلی (پروانه کسب) با کد پیگیری
  *
  * @param trackingCode کد پیگیری مجوز
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع LicenseRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.title
  */
-export async function license(
+export function license(
   trackingCode: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<LicenseRes>> {
   return request<LicenseRes>(URL, { trackingCode }, timeout);
 }

@@ -1,45 +1,32 @@
 {
   "name": "apiir",
   "version": "1.0.0",
-  "description": "SDK رسمی TypeScript پلتفرم api.ir — احراز هویت، استعلام‌های هویتی و بانکی، OTP پیامکی و صوتی و پیامک با یک کلید یکپارچه",
+  "description": "SDK رسمی TypeScript برای api.ir: وب‌سرویس‌های احراز هویت، استعلام هویتی و بانکی، OTP و پیامک",
   "type": "module",
-  "main": "./dist/src/index.js",
-  "types": "./dist/src/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/src/index.d.ts",
-      "import": "./dist/src/index.js"
-    }
-  },
-  "files": [
-    "dist",
-    "src",
-    "README.md",
-    "LICENSE"
-  ],
-  "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "build": "tsc",
-    "example": "tsc && node dist/example.js"
-  },
-  "keywords": [
-    "api.ir",
-    "shahkar",
-    "otp",
-    "sms",
-    "iran",
-    "sdk"
-  ],
-  "author": "api.ir <info@api.ir> (https://api.ir)",
-  "homepage": "https://api.ir",
   "license": "MIT",
+  "author": "api.ir",
+  "homepage": "https://api.ir",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/api-ir/typescript-sdk.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "exports": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist/src",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc"
+  },
   "dependencies": {
-    "undici": "^7.29.1"
+    "undici": "^8.14.1"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
-    "typescript": "^5.4.0"
+    "@types/node": "^22",
+    "typescript": "^7.1.2"
   }
 }

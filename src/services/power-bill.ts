@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — وب سرویس قبض برق
- * سرویس PowerBill: وضعیت پرداخت قبض برق
+ * API.IR TypeScript SDK
+ * وب سرویس قبض برق
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/PowerBill";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی وب سرویس قبض برق */
 export interface PowerBillRes {
   /** مبلغ */
   amount: number;
@@ -25,17 +22,15 @@ export interface PowerBillRes {
 }
 
 /**
- * وب سرویس قبض برق
- *
- * اطلاعات مربوط به وضعیت پرداخت قبوض برق و بدهی‌های مشترک را ارائه می‌دهد. این سرویس به مشترکین کمک می‌کند تا از وضعیت مصرف و پرداخت‌های خود به‌صورت دقیق مطلع شوند و مدیریت بهتری روی قبوض برق خود داشته باشند.
+ * بررسی وضعیت پرداخت و بدهی قبض برق
  *
  * @param billID شناسه قبض
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع PowerBillRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.amount
  */
-export async function powerBill(
+export function powerBill(
   billID: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<PowerBillRes>> {
   return request<PowerBillRes>(URL, { billID }, timeout);
 }

@@ -1,40 +1,42 @@
 /**
- * API.IR TypeScript SDK — استعلام دارنده اینماد
- * سرویس Enamad: وضعیت نماد اعتماد الکترونیکی یک وب‌سایت
+ * API.IR TypeScript SDK
+ * استعلام دارنده اینماد
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/Enamad";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی استعلام دارنده اینماد */
 export interface EnamadModel {
+  /** domain */
   domain: string | null;
+  /** title */
   title: string | null;
+  /** province */
   province: string | null;
+  /** city */
   city: string | null;
+  /** star */
   star: number | null;
+  /** addDate */
   addDate: string | null;
+  /** expDate */
   expDate: string | null;
 }
 
 /**
- * استعلام دارنده اینماد
- *
- * با این وب سرویس می توانید وضعیت نماد اعتماد یک وب سایت را استعلام کنید
+ * استعلام وضعیت نماد اعتماد الکترونیکی یک وب‌سایت
  *
  * @param domain نام دامنه
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع EnamadModel است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.title
  */
-export async function enamad(
+export function enamad(
   domain: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<EnamadModel>> {
   return request<EnamadModel>(URL, { domain }, timeout);
 }

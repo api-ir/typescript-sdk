@@ -1,43 +1,40 @@
 /**
- * API.IR TypeScript SDK — هسته
- * تنها فایلی که درخواست HTTP ارسال می‌کند
+ * API.IR TypeScript SDK
+ * هسته؛ تنها فایلی که درخواست HTTP ارسال می‌کند
  *
  * @see https://api.ir
  */
 
-import { Agent } from "undici";
+import { Agent, fetch } from "undici";
+
 import { config } from "./config.js";
 
-/** قالب یکسان خروجی همه‌ی سرویس‌های api.ir */
+/**
+ * فقط وقتی sslVerify خاموش باشد ساخته می‌شود؛ یک بار برای کل برنامه.
+ * هشدار: خاموش کردن sslVerify امنیت ارتباط را از بین می‌برد.
+ */
+const insecureAgent = config.sslVerify
+  ? undefined
+  : new Agent({ connect: { rejectUnauthorized: false } });
+
+/** قرارداد خروجی همه‌ی سرویس‌ها */
 export interface ApiResult<T> {
-  /** فقط وقتی true است که سرویس هم true برگردانده باشد */
+  /** فقط وقتی true است که success سرویس true باشد */
   success: boolean;
   /** فیلد code سرویس */
   code: number;
-  /** در حالت خطا هرگز null نیست */
+  /** فیلد message سرویس، یا دلیل خطایی که SDK تشخیص داده است */
   message: string | null;
-  /** فیلد data سرویس */
+  /** فیلد data سرویس؛ اگر سرویس آن را نفرستد null است */
   data: T | null;
 }
 
-/** پیام پیش‌فرض خطا وقتی سرویس پیامی نداده باشد */
+/** پیام پیش‌فرض خطا پیش از دریافت پاسخ سرور */
 const DEFAULT_MESSAGE = "درخواست ناموفق بود.";
 
-/** نوع dispatcher ای که fetch بومی Node می‌پذیرد */
-type FetchDispatcher = NonNullable<RequestInit["dispatcher"]>;
-
-/**
- * وقتی sslVerify خاموش است، یک Agent از undici بدون بررسی گواهی ساخته می‌شود.
- * این Agent فقط یک بار و در سطح ماژول ساخته می‌شود و روی همه‌ی درخواست‌ها
- * به یک شکل اثر می‌گذارد. این گزینه فقط در Node کار می‌کند و امنیت ارتباط را
- * از بین می‌برد؛ فقط برای محیط‌های داخلی با گواهی مشکل‌دار و به‌صورت موقت.
- *
- * تبدیل نوع: تایپ‌های پکیج undici و تایپ‌های fetch بومی Node از دو نسخه‌ی
- * جداگانه‌ی undici می‌آیند و جزئیاتشان کمی فرق دارد؛ در زمان اجرا یک رابط هستند.
- */
-const dispatcher: FetchDispatcher | undefined = config.sslVerify
-  ? undefined
-  : (new Agent({ connect: { rejectUnauthorized: false } }) as unknown as FetchDispatcher);
+/** پیام کلیدی که قابل قرار گرفتن در هدر نیست؛ مقدار کلید در پیام نمی‌آید */
+const INVALID_TOKEN_MESSAGE =
+  "کلید قالب درستی ندارد؛ آن را دوباره از پنل https://p.api.ir کپی کنید.";
 
 /** ساخت خروجی خطا با همان ساختار پاسخ موفق */
 export function apiError<T>(message: string, code = 0): ApiResult<T> {
@@ -48,13 +45,12 @@ export function apiError<T>(message: string, code = 0): ApiResult<T> {
  * ارسال درخواست به وب‌سرویس‌های api.ir
  *
  * @param url آدرس کامل و ثابت سرویس
- * @param body بدنه‌ی درخواست
- * @param timeout مهلت پاسخ به ثانیه — از سرویس می‌آید؛ اگر داده نشد مقدار سراسری
- * @returns همیشه یک ApiResult کامل؛ این Promise هرگز reject نمی‌شود
+ * @param body بدنه‌ی درخواست؛ عضو undefined ارسال نمی‌شود
+ * @param timeout مقدار Timeout به ثانیه؛ بدون مقدار، از تنظیم سراسری خوانده می‌شود
  */
 export async function request<T>(
   url: string,
-  body: unknown,
+  body: object,
   timeout: number = config.timeout,
 ): Promise<ApiResult<T>> {
   // ۱) نمونه‌ی خروجی — قبل از try ساخته می‌شود و در هر شرایطی همین برگردانده می‌شود
@@ -62,53 +58,41 @@ export async function request<T>(
 
   try {
     // ۲) ارتباط با سرور
+    // کلید با نویسه‌ی غیرمجاز پیش از ارسال رد می‌شود، چون متن خطای undici مقدار هدر را دارد
+    const token = config.token.trim();
+    if (!/^[ -~]*$/.test(token)) throw new Error(INVALID_TOKEN_MESSAGE);
+
     const response = await fetch(url, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
         Accept: "application/json",
-        Authorization: `Bearer ${config.token}`,
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(body),
-      // timeout به ثانیه است (مثل همه‌ی SDK های api.ir)؛ فقط همین‌جا به میلی‌ثانیه تبدیل می‌شود
+      // مقدار timeout به ثانیه است؛ فقط همین‌جا به میلی‌ثانیه تبدیل می‌شود
       signal: AbortSignal.timeout(timeout * 1000),
-      dispatcher,
+      ...(insecureAgent ? { dispatcher: insecureAgent } : {}),
     });
 
-    // پاسخ سرور، با هر کد HTTP، به قالب استاندارد تبدیل می‌شود
+    // پاسخ سرور، با هر کد HTTP، با همان نام و مقدار OpenAPI برمی‌گردد
     // JSON نامعتبر یا خارج از قالب → خطا → catch
     const envelope: unknown = await response.json();
 
-    if (envelope === null || typeof envelope !== "object" || Array.isArray(envelope)) {
+    if (envelope === null || typeof envelope !== "object" || !("success" in envelope)) {
       throw new Error("پاسخ سرور قالب استاندارد ندارد.");
     }
 
-    const raw = envelope as Record<string, unknown>;
-
-    const success = raw.success === true;
-    // طبق OpenAPI فیلد code می‌تواند عدد یا رشته‌ی عددی باشد
-    const code =
-      typeof raw.code === "number"
-        ? raw.code
-        : typeof raw.code === "string" && /^-?\d+$/.test(raw.code)
-          ? Number(raw.code)
-          : 0;
-    const data = (raw.data ?? null) as T | null;
-    let message =
-      typeof raw.message === "string" && raw.message !== "" ? raw.message : null;
-
-    // کاربر هرگز نباید خطای بی‌پیام ببیند
-    if (!success && message === null) {
-      message = DEFAULT_MESSAGE;
-    }
+    const { success, code, message, data } = envelope as Record<string, unknown>;
 
     // پر کردن result — آخرین دستور داخل try
-    result.success = success;
-    result.code = code;
-    result.message = message;
-    result.data = data;
+    result.success = success === true;
+    // سرور ممکن است عدد را به‌صورت رشته بفرستد
+    result.code = Number(code) || 0;
+    result.message = typeof message === "string" ? message : null;
+    result.data = (data ?? null) as T | null;
   } catch (err) {
-    // ۳) هر خطایی (اتصال، مهلت پاسخ، JSON نامعتبر) — فقط message پر می‌شود
+    // ۳) هر خطایی (اتصال، Timeout، JSON نامعتبر) — فقط message پر می‌شود
     const text = err instanceof Error ? err.message : String(err);
     result.message = text !== "" ? text : DEFAULT_MESSAGE;
   }

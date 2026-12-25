@@ -1,30 +1,24 @@
 /**
- * API.IR TypeScript SDK — وب سرویس تشخیص IP ایرانی
- * سرویس IPIsIran: ایرانی بودن IP کاربر
+ * API.IR TypeScript SDK
+ * وب سرویس تشخیص IP ایرانی
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/IPIsIran";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
 /**
- * وب سرویس تشخیص IP ایرانی
+ * تشخیص ایرانی بودن IP کاربر
  *
- * ایرانی بودن IP کاربر را مشخص می کند
- *
- * @param ip آی پی ورژن 4
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع boolean است
+ * @param ip نشانی IP نسخه‌ی ۴
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns مقدار data برابر true یعنی آی‌پی ایرانی است
  */
-export async function ipIsIran(
+export function ipIsIran(
   ip: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<boolean>> {
   return request<boolean>(URL, { ip }, timeout);
 }

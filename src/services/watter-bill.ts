@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — وب سرویس قبض آب
- * سرویس WatterBill: وضعیت پرداخت قبض آب
+ * API.IR TypeScript SDK
+ * وب سرویس قبض آب
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/WatterBill";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی وب سرویس قبض آب */
 export interface WatterBillRes {
   /** مبلغ */
   amount: number;
@@ -25,17 +22,15 @@ export interface WatterBillRes {
 }
 
 /**
- * وب سرویس قبض آب
- *
- * وضعیت پرداخت قبوض آب مشترکین را بررسی و اطلاعات دقیق از بدهی‌ها و پرداخت‌های انجام‌شده ارائه می‌دهد. این سرویس برای تسهیل مدیریت پرداخت‌ها و جلوگیری از قطعی خدمات آب کاربرد دارد.
+ * بررسی وضعیت پرداخت و بدهی قبض آب
  *
  * @param billID شناسه قبض
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع WatterBillRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.amount
  */
-export async function watterBill(
+export function watterBill(
   billID: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<WatterBillRes>> {
   return request<WatterBillRes>(URL, { billID }, timeout);
 }

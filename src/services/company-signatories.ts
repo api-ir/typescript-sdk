@@ -1,6 +1,6 @@
 /**
- * API.IR TypeScript SDK — استعلام صاحبین حق امضا شرکت‌ها
- * سرویس CompanySignatories: صاحبان حق امضای شرکت طبق روزنامه رسمی
+ * API.IR TypeScript SDK
+ * استعلام صاحبین حق امضا شرکت‌ها
  *
  * @see https://api.ir
  */
@@ -9,70 +9,11 @@ import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/CompanySignatories";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — خروجی شامل متن کامل آگهی و فهرست‌های تودرتو */
-const DEFAULT_TIMEOUT = 60;
-
-export interface ObligatorySignature {
-  /** نام فرد یا شرکت */
-  name: string | null;
-  /** سمت */
-  title: string | null;
-  obligatoryStatus: boolean | null;
-  /** شناسه ملی یا کد ملی */
-  personID: string | null;
-}
-
-export interface NormalSignature {
-  /** نام فرد یا شرکت */
-  name: string | null;
-  /** سمت */
-  title: string | null;
-  normalStatus: boolean | null;
-  /** شناسه ملی یا کد ملی */
-  personID: string | null;
-}
-
-export interface ObligatoryAndNormalSignature {
-  /** نام فرد یا شرکت */
-  name: string | null;
-  /** سمت */
-  title: string | null;
-  /** شناسه ملی یا کد ملی */
-  personID: string | null;
-}
-
-export interface Signholders {
-  obligatorySignature: ObligatorySignature[];
-  normalSignature: NormalSignature[];
-  obligatoryAndNormalSignature: ObligatoryAndNormalSignature[];
-}
-
-export interface CompanySignatoriesPerson {
-  title: string;
-  /** کد ملی */
-  nationalCode: string;
-}
-
-export interface CompanySignatoriesPosition {
-  title: string;
-  firstRole: string;
-  secondRole: string;
-}
-
-export interface CompanySignatoriesBoardMember {
-  /** تاریخ آغاز */
-  startDate: string;
-  /** تا تاریخ */
-  endDate: string | null;
-  /** شناسه روزنامه */
-  byNewsID: number;
-  person: CompanySignatoriesPerson;
-  position: CompanySignatoriesPosition;
-}
-
+/** نتیجه‌ی استعلام صاحبین حق امضا شرکت‌ها */
 export interface CompanySignatoriesRes {
   /** موضوعات مجاز */
   allowedTopics: string;
+  /** صاحبان امضای مجاز اجباری و معمولی */
   signholders: Signholders;
   /** متن کامل اگهی */
   signatureFullText: string;
@@ -86,18 +27,92 @@ export interface CompanySignatoriesRes {
   boardMembers: CompanySignatoriesBoardMember[];
 }
 
+/** بخشی از نتیجه: Signholders */
+export interface Signholders {
+  /** obligatorySignature */
+  obligatorySignature: ObligatorySignature[];
+  /** normalSignature */
+  normalSignature: NormalSignature[];
+  /** obligatoryAndNormalSignature */
+  obligatoryAndNormalSignature: ObligatoryAndNormalSignature[];
+}
+
+/** بخشی از نتیجه: ObligatorySignature */
+export interface ObligatorySignature {
+  /** نام فرد یا شرکت */
+  name: string | null;
+  /** سمت */
+  title: string | null;
+  /** obligatoryStatus */
+  obligatoryStatus: boolean | null;
+  /** شناسه ملی یا کد ملی */
+  personID: string | null;
+}
+
+/** بخشی از نتیجه: NormalSignature */
+export interface NormalSignature {
+  /** نام فرد یا شرکت */
+  name: string | null;
+  /** سمت */
+  title: string | null;
+  /** normalStatus */
+  normalStatus: boolean | null;
+  /** شناسه ملی یا کد ملی */
+  personID: string | null;
+}
+
+/** بخشی از نتیجه: ObligatoryAndNormalSignature */
+export interface ObligatoryAndNormalSignature {
+  /** نام فرد یا شرکت */
+  name: string | null;
+  /** سمت */
+  title: string | null;
+  /** شناسه ملی یا کد ملی */
+  personID: string | null;
+}
+
+/** بخشی از نتیجه: CompanySignatoriesBoardMember */
+export interface CompanySignatoriesBoardMember {
+  /** تاریخ آغاز */
+  startDate: string;
+  /** تا تاریخ */
+  endDate: string | null;
+  /** شناسه روزنامه */
+  byNewsID: number;
+  /** شخص */
+  person: CompanySignatoriesPerson;
+  /** سمت */
+  position: CompanySignatoriesPosition;
+}
+
+/** بخشی از نتیجه: CompanySignatoriesPerson */
+export interface CompanySignatoriesPerson {
+  /** title */
+  title: string;
+  /** کد ملی */
+  nationalCode: string;
+}
+
+/** بخشی از نتیجه: CompanySignatoriesPosition */
+export interface CompanySignatoriesPosition {
+  /** title */
+  title: string;
+  /** firstRole */
+  firstRole: string;
+  /** secondRole */
+  secondRole: string;
+}
+
 /**
- * استعلام صاحبین حق امضا شرکت‌ها
- *
- * تایید قرارداد ها و امضاء اسناد تنها توسط امضاء دار معتبر است. این سرویس فهرست افرادی که طبق روزنامه رسمی در یک شرکت یا سازمان حق امضا دارند را مشخص می نماید.
+ * فهرست صاحبان حق امضای شرکت طبق روزنامه رسمی
  *
  * @param nationalID شناسه ملی شرکت
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه — خروجی شامل متن کامل آگهی و فهرست‌های تودرتو
- * @returns مقدار data از نوع CompanySignatoriesRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.title
  */
-export async function companySignatories(
+export function companySignatories(
   nationalID: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<CompanySignatoriesRes>> {
   return request<CompanySignatoriesRes>(URL, { nationalID }, timeout);
 }

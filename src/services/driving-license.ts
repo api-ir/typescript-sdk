@@ -1,18 +1,21 @@
 /**
- * API.IR TypeScript SDK — استعلام گواهینامه رانندگی جدید
- * سرویس DrivingLicense: اعتبار گواهینامه رانندگی (نسخه جدید)
+ * API.IR TypeScript SDK
+ * استعلام گواهینامه رانندگی جدید
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/DrivingLicense";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
+/** نتیجه‌ی استعلام گواهینامه رانندگی جدید */
+export interface DrivingLicenseRes {
+  /** گواهینامه ها */
+  licenses: DrivingLicenseData[];
+}
 
+/** بخشی از نتیجه: DrivingLicenseData */
 export interface DrivingLicenseData {
   /** کد ملی دارنده گواهینامه */
   nationalCode: string | null;
@@ -26,7 +29,7 @@ export interface DrivingLicenseData {
   licenseStatus: string | null;
   /** نوع گواهینامه */
   licenseType: string | null;
-  /** تایخ درخواست */
+  /** تاریخ درخواست */
   requestDate: string | null;
   /** تاریخ تایید */
   confirmDate: string | null;
@@ -40,25 +43,18 @@ export interface DrivingLicenseData {
   postalBarcode: string | null;
 }
 
-export interface DrivingLicenseRes {
-  /** گواهینامه ها */
-  licenses: DrivingLicenseData[];
-}
-
 /**
- * استعلام گواهینامه رانندگی جدید
- *
- * وب سرویس استعلام گواهینامه رانندگی، این امکان را به شما می دهد که اعتبار گواهینامه فرد را بررسی کنید
+ * استعلام اعتبار گواهینامه رانندگی (نسخه جدید)
  *
  * @param nationalCode کد ملی یا شناسه ملی
- * @param mobile موبایل با فرمت 09120001111
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع DrivingLicenseRes است
+ * @param mobile شماره موبایل با قالب 09120001111
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.licenses
  */
-export async function drivingLicense(
+export function drivingLicense(
   nationalCode: string,
   mobile: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<DrivingLicenseRes>> {
   return request<DrivingLicenseRes>(URL, { nationalCode, mobile }, timeout);
 }

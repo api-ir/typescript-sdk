@@ -1,18 +1,29 @@
 /**
- * API.IR TypeScript SDK — استعلام تعداد چک برگشتی پرو
- * سرویس UnpaidChequePro: تعداد، مبلغ و لیست چک‌های برگشتی به‌همراه شعبه
+ * API.IR TypeScript SDK
+ * استعلام تعداد چک برگشتی پرو
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/UnpaidChequePro";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
+/** نتیجه‌ی استعلام تعداد چک برگشتی پرو */
+export interface UnpaidChequeProRes {
+  /** کد ملی کاربر */
+  nationalCode: string | null;
+  /** شناسه ملی شخص حقوقی */
+  legalId: string | null;
+  /** نام و نام خانوادگی کاربر */
+  name: string | null;
+  /** تعداد چک برگشتی */
+  count: number | null;
+  /** لیست چک‌های برگشتی کاربر */
+  chequeList: BackChequesChequeItem[];
+}
 
+/** بخشی از نتیجه: BackChequesChequeItem */
 export interface BackChequesChequeItem {
   /** شماره حساب مربوط به چک */
   accountNumber: string | null;
@@ -42,31 +53,16 @@ export interface BackChequesChequeItem {
   chequeNumber: string | null;
 }
 
-export interface UnpaidChequeProRes {
-  /** کد ملی کاربر */
-  nationalCode: string | null;
-  /** شناسه ملی شخص حقوقی */
-  legalId: string | null;
-  /** نام و نام خانوادگی کاربر */
-  name: string | null;
-  /** تعداد چک برگشتی */
-  count: number | null;
-  /** لیست چک‌های برگشتی کاربر */
-  chequeList: BackChequesChequeItem[];
-}
-
 /**
- * استعلام تعداد چک برگشتی پرو
- *
- * در نسخه پرو علاوه بر تعداد چک و مبلغ چک برگشتی، لیست چک ها به همراهه اطلاع شعبه برگشت دهنده چک نیز برگردانده می شود. این سرویس به بانک ها و کسب وکارها کمک می کند تا ریسک اعتباری مشتریان را بهتر ارزیابی و مدیریت کنند. این نسخه فقط به شرکت ها و سازمان ها قابل ارائه می باشد
+ * استعلام تعداد، مبلغ و فهرست چک‌های برگشتی با شعبه
  *
  * @param nationalCode کد ملی
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع UnpaidChequeProRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.chequeList
  */
-export async function unpaidChequePro(
+export function unpaidChequePro(
   nationalCode: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<UnpaidChequeProRes>> {
   return request<UnpaidChequeProRes>(URL, { nationalCode }, timeout);
 }

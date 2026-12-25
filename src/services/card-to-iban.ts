@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — سرویس تبدیل کارت به شبا
- * سرویس CardToIban: مشخصات شبای یک کارت بانکی
+ * API.IR TypeScript SDK
+ * سرویس تبدیل کارت به شبا
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/CardToIban";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی سرویس تبدیل کارت به شبا */
 export interface CardToIbanRes {
   /** نام */
   name: string | null;
@@ -23,17 +20,15 @@ export interface CardToIbanRes {
 }
 
 /**
- * سرویس تبدیل کارت به شبا
+ * دریافت مشخصات شبای یک کارت بانکی
  *
- * با این وب سرویس می توانید مشخصات شبا یک کارت بانکی را دریافت نمایید
- *
- * @param cardNumber شماره کارت بانکی
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع CardToIbanRes است
+ * @param cardNumber شماره کارت بانکی ۱۶ رقمی
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.iban
  */
-export async function cardToIban(
+export function cardToIban(
   cardNumber: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<CardToIbanRes>> {
   return request<CardToIbanRes>(URL, { cardNumber }, timeout);
 }

@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — استعلام مشخصات کارت بانکی
- * سرویس BankCardInfo: نام دارنده، شبا و شماره حساب از شماره کارت
+ * API.IR TypeScript SDK
+ * استعلام مشخصات کارت بانکی
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/BankCardInfo";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی استعلام مشخصات کارت بانکی */
 export interface BankCardInfoRes {
   /** نام کارت */
   name: string | null;
@@ -23,17 +20,15 @@ export interface BankCardInfoRes {
 }
 
 /**
- * استعلام مشخصات کارت بانکی
+ * استعلام نام دارنده، شماره شبا و شماره حساب از شماره کارت
  *
- * با این وب سرویس می توانید از طریق شماره کارت، نام دارنده کارت + شماره شبا + شماره حساب را استعلام نمایید
- *
- * @param cardNumber شماره کارت
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع BankCardInfoRes است
+ * @param cardNumber شماره کارت بانکی ۱۶ رقمی
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.name
  */
-export async function bankCardInfo(
+export function bankCardInfo(
   cardNumber: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<BankCardInfoRes>> {
   return request<BankCardInfoRes>(URL, { cardNumber }, timeout);
 }

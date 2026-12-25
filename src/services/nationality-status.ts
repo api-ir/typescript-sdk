@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — استعلام وضعیت اتباع
- * سرویس NationalityStatus: اعتبار کارت اتباع از مراجع انتظامی
+ * API.IR TypeScript SDK
+ * استعلام وضعیت اتباع
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/NationalityStatus";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی استعلام وضعیت اتباع */
 export interface NationalityStatusRes {
   /** شناسه */
   id: number;
@@ -20,7 +17,7 @@ export interface NationalityStatusRes {
   uniqeCode: number;
   /** کد فیدا */
   fidaCode: number;
-  /** تاریخ تولید میلادی */
+  /** تاریخ تولد میلادی */
   birthDate: string;
   /** تاریخ تولد شمسی */
   birthDatePersian: string;
@@ -50,6 +47,7 @@ export interface NationalityStatusRes {
   exit: boolean;
   /** کد شناسایی */
   identityCode: number;
+  /** relative */
   relative: number;
   /** تحصیلات */
   education: number;
@@ -60,19 +58,17 @@ export interface NationalityStatusRes {
 }
 
 /**
- * استعلام وضعیت اتباع
+ * استعلام اعتبار کارت اتباع از مراجع انتظامی
  *
- * این وب سرویس اطلاعات کارت اتباع را از مراجع انتظامی استعلام می نماید و اعتبار کارت اتباع را مشخص می نماید.
- *
- * @param code کد
- * @param codeType کد شناسایی تبعه=1 فیدا=2 شناسه فراگیر ناجا=3 کد یکتا=4
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع NationalityStatusRes است
+ * @param code کد تبعه، متناسب با codeType
+ * @param codeType نوع کد؛ مقدارها در نکته آمده است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.firstName
  */
-export async function nationalityStatus(
+export function nationalityStatus(
   code: string,
   codeType: number,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<NationalityStatusRes>> {
   return request<NationalityStatusRes>(URL, { code, codeType }, timeout);
 }

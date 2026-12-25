@@ -1,20 +1,33 @@
 /**
- * API.IR TypeScript SDK — وب سرویس قبض آب با جزئیات
- * سرویس WatterBillInfo: قبض آب به‌همراه مشخصات مشترک
+ * API.IR TypeScript SDK
+ * وب سرویس قبض آب با جزئیات
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/WatterBillInfo";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
+/** نتیجه‌ی وب سرویس قبض آب با جزئیات */
+export interface WatterBillInfoRes {
+  /** info */
+  info: WatterBillDetails | null;
+  /** print */
+  print: string;
+  /** مبلغ */
+  amount: number;
+  /** شناسه قبض */
+  billID: string;
+  /** شناسه پرداخت */
+  payID: string;
+  /** تاریخ */
+  date: string;
+}
 
+/** بخشی از نتیجه: WatterBillDetails */
 export interface WatterBillDetails {
-  /** تام مشترک */
+  /** نام مشترک */
   ownerName: string | null;
   /** آدرس */
   address: string | null;
@@ -42,31 +55,16 @@ export interface WatterBillDetails {
   currentNumber: number | null;
 }
 
-export interface WatterBillInfoRes {
-  info: WatterBillDetails | null;
-  print: string;
-  /** مبلغ */
-  amount: number;
-  /** شناسه قبض */
-  billID: string;
-  /** شناسه پرداخت */
-  payID: string;
-  /** تاریخ */
-  date: string;
-}
-
 /**
- * وب سرویس قبض آب با جزئیات
- *
- * وضعیت پرداخت قبوض آب مشترکین به همراه مشخصات استعلام می نماید. این سرویس برای تسهیل مدیریت پرداخت ها و جلوگیری از قطعی خدمات آب کاربرد دارد.
+ * وضعیت پرداخت قبض آب به‌همراه مشخصات مشترک
  *
  * @param billID شناسه قبض
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع WatterBillInfoRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.amount
  */
-export async function watterBillInfo(
+export function watterBillInfo(
   billID: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<WatterBillInfoRes>> {
   return request<WatterBillInfoRes>(URL, { billID }, timeout);
 }

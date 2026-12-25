@@ -1,6 +1,6 @@
 /**
- * API.IR TypeScript SDK — ارسال پیامک خدماتی
- * سرویس SendSms: ارسال پیامک خدماتی با خط اختصاصی به لیست شماره‌ها
+ * API.IR TypeScript SDK
+ * ارسال پیامک خدماتی
  *
  * @see https://api.ir
  */
@@ -9,23 +9,18 @@ import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/SendSms";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — ارسال گروهی به لیست شماره‌ها */
-const DEFAULT_TIMEOUT = 60;
-
 /**
- * ارسال پیامک خدماتی
- *
- * این وب سرویس برای ارسال انواع پیامک به تمامی شماره ها با خط اختصاصی و خدماتی می باشد.
+ * ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها
  *
  * @param message متن پیامک
- * @param mobiles موبابل ها به صورت لیست
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه — ارسال گروهی به لیست شماره‌ها
- * @returns مقدار data از نوع number است
+ * @param mobiles فهرست شماره‌های موبایل
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data
  */
-export async function sendSms(
+export function sendSms(
   message: string,
   mobiles: string[],
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<number>> {
   return request<number>(URL, { message, mobiles }, timeout);
 }

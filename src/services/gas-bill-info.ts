@@ -1,20 +1,33 @@
 /**
- * API.IR TypeScript SDK — وب سرویس قبض گاز با جزئیات
- * سرویس GasBillInfo: قبض گاز به‌همراه مشخصات اشتراک
+ * API.IR TypeScript SDK
+ * وب سرویس قبض گاز با جزئیات
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/GasBillInfo";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
+/** نتیجه‌ی وب سرویس قبض گاز با جزئیات */
+export interface GasBillInfoRes {
+  /** info */
+  info: GasBillDetails | null;
+  /** print */
+  print: string;
+  /** مبلغ */
+  amount: number;
+  /** شناسه قبض */
+  billID: string;
+  /** شناسه پرداخت */
+  payID: string;
+  /** تاریخ */
+  date: string;
+}
 
+/** بخشی از نتیجه: GasBillDetails */
 export interface GasBillDetails {
-  /** تام مشترک */
+  /** نام مشترک */
   ownerName: string | null;
   /** آدرس */
   address: string | null;
@@ -42,31 +55,16 @@ export interface GasBillDetails {
   currentNumber: number | null;
 }
 
-export interface GasBillInfoRes {
-  info: GasBillDetails | null;
-  print: string;
-  /** مبلغ */
-  amount: number;
-  /** شناسه قبض */
-  billID: string;
-  /** شناسه پرداخت */
-  payID: string;
-  /** تاریخ */
-  date: string;
-}
-
 /**
- * وب سرویس قبض گاز با جزئیات
- *
- * وضعیت پرداخت و بدهی های قبوض گاز مشترکین به همراه مشخصات اشتراک را استعلام می نماید. این سرویس برای کنترل مصرف، مدیریت پرداخت ها و جلوگیری از قطعی خدمات گاز کاربرد فراوان دارد.
+ * وضعیت پرداخت قبض گاز به‌همراه مشخصات اشتراک
  *
  * @param billID شناسه اشتراک
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع GasBillInfoRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.amount
  */
-export async function gasBillInfo(
+export function gasBillInfo(
   billID: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<GasBillInfoRes>> {
   return request<GasBillInfoRes>(URL, { billID }, timeout);
 }

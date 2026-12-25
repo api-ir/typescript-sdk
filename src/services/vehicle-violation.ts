@@ -1,6 +1,6 @@
 /**
- * API.IR TypeScript SDK — وب سرویس استعلام خلافی خودرو
- * سرویس VehicleViolation: میزان خلافی‌های خودرو
+ * API.IR TypeScript SDK
+ * وب سرویس استعلام خلافی خودرو
  *
  * @see https://api.ir
  */
@@ -9,73 +9,104 @@ import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/VehicleViolation";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — فهرست کامل خلافی‌ها با جزئیات */
-const DEFAULT_TIMEOUT = 60;
-
-export interface OffenseItem {
-  /** شناسه پرداخت */
-  id: string | null;
-  /** نوع تخلف */
-  type: string | null;
-  /** شرح نوع ثبت تخلف */
-  description: string | null;
-  /** کد تخلف */
-  code: string | null;
-  /** مبلغ خلافی */
-  price: number;
-  /** شهر محل وقوع تخلف */
-  city: string | null;
-  /** آدرس محدوده تخلف */
-  location: string | null;
-  /** پلاک کد شده */
-  serial: string | null;
-  /** مقدار داده اضافی */
-  dataValue: string | null;
-  /** بارکد قبض */
-  barcode: string | null;
-  /** شماره پلاک خودرو */
-  license: string | null;
-  /** شناسه قبض */
-  billId: string | null;
-  /** شناسه پرداخت */
-  paymentId: string | null;
-  /** تاریخ شمسی وقوع تخلف */
-  date: string | null;
-  /** تاریخ میلادی وقوع تخلف */
-  dateEn: string | null;
-  /** قابلیت پرداخت جریمه */
-  isPayable: boolean | null;
-  /** کد پلیس ثبت‌کننده تخلف */
-  policemanCode: string | null;
-  /** وضعیت ثبت تصویر توسط دوربین */
-  hasImage: boolean | null;
+/** نتیجه‌ی وب سرویس استعلام خلافی خودرو */
+export interface VehicleViolationRes {
+  /** لیست تخلفات خودرو */
+  warnings: VehicleViolationItem[];
+  /** شماره پلاک به حروف */
+  plateDictation: string | null;
+  /** شماره پلاک به فرمت نمایشی */
+  plateChar: string | null;
+  /** وضعیت شکایت */
+  complaintStatus: string | null;
+  /** شکایت */
+  complaintDescription: string | null;
+  /** جریمه‌ها تا این تاریخ (تاریخ به‌روزرسانی سیستم) */
+  updateDate: string | null;
+  /** تاریخ استعلام */
+  inquiryDate: string | null;
+  /** زمان استعلام */
+  inquiryTime: string | null;
+  /** وضعیت بدهی */
+  priceStatus: string | null;
+  /** تعداد صفحات */
+  pageCount: number | null;
+  /** شناسه پیگیری */
+  trackingCode: string | null;
+  /** شناسه قبض کل */
+  billID: string | null;
+  /** شناسه پرداخت کل */
+  payID: string | null;
+  /** مبلغ کل تخلفات (ریال) */
+  warningPrice: string | null;
+  /** مبلغ کل استعلام (ریال) */
+  inquiryPrice: string | null;
+  /** شماره استعلام اجراییات */
+  enforcementInquiryNumber: string | null;
+  /** شناسه تخلف */
+  warningId: string | null;
+  /** مبلغ کل استعلام به حروف */
+  inquiryPriceDictation: string | null;
 }
 
-export interface VehicleViolationRes {
-  /** لیست خلافی‌های خودرو */
-  violations: OffenseItem[];
-  /** مبلغ کل جریمه‌ها */
-  totalAmount: number;
-  /** تعداد */
-  count: number;
+/** بخشی از نتیجه: VehicleViolationItem */
+export interface VehicleViolationItem {
+  /** شماره سریال تخلف */
+  serialNumber: string | null;
+  /** تاریخ وقوع تخلف */
+  violationOccureDate: string | null;
+  /** ساعت وقوع تخلف */
+  violationOccureTime: string | null;
+  /** violationDeliveryType */
+  violationDeliveryType: VehicleViolationDeliveryType | null;
+  /** محل وقوع تخلف */
+  violationAddress: string | null;
+  /** violationType */
+  violationType: VehicleViolationType | null;
+  /** مبلغ نهایی تخلف (ریال) */
+  finalPrice: string | null;
+  /** شناسه قبض */
+  billID: string | null;
+  /** شناسه پرداخت */
+  payID: string | null;
+  /** وضعیت تصویر */
+  hasImage: string | null;
+  /** شناسه تخلف */
+  warningID: string | null;
+  /** توانایی تحقیق */
+  investigationAbility: string | null;
+  /** شناسه جزئیات تخلف */
+  warningDetailID: string | null;
+}
+
+/** بخشی از نتیجه: VehicleViolationDeliveryType */
+export interface VehicleViolationDeliveryType {
+  /** نوع جریمه تخلف */
+  description: string | null;
+}
+
+/** بخشی از نتیجه: VehicleViolationType */
+export interface VehicleViolationType {
+  /** شناسه نوع تخلف */
+  code: string | null;
+  /** شرح نوع تخلف */
+  description: string | null;
 }
 
 /**
- * وب سرویس استعلام خلافی خودرو
- *
- * از طریق این وب سرویس می تواند میزان خلافی های خودرو را استعلام نمود.
+ * استعلام خلافی‌های خودرو با جزئیات هر تخلف
  *
  * @param nationalCode کد ملی
- * @param mobile موبایل با فرمت 09120001111
- * @param plateNumber پلاک به فرمت : ایران 11 – 1111 ب 11
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه — فهرست کامل خلافی‌ها با جزئیات
- * @returns مقدار data از نوع VehicleViolationRes است
+ * @param mobile شماره موبایل با قالب 09120001111
+ * @param plateNumber پلاک خودرو
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.warnings
  */
-export async function vehicleViolation(
+export function vehicleViolation(
   nationalCode: string,
   mobile: string,
   plateNumber: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<VehicleViolationRes>> {
   return request<VehicleViolationRes>(URL, { nationalCode, mobile, plateNumber }, timeout);
 }

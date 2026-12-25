@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — تبدیل لوکیشن به آدرس
- * سرویس GeoToAddress: تبدیل مختصات جغرافیایی به استان، شهر و آدرس
+ * API.IR TypeScript SDK
+ * تبدیل لوکیشن به آدرس
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/GeoToAddress";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی تبدیل لوکیشن به آدرس */
 export interface GeoToAddressRes {
   /** استان */
   province: string | null;
@@ -23,19 +20,17 @@ export interface GeoToAddressRes {
 }
 
 /**
- * تبدیل لوکیشن به آدرس
+ * تبدیل مختصات جغرافیایی به استان، شهر و آدرس
  *
- * این وب سرویس با دریافت مختصات نقطه Latitude و Longitude آدرس را بر می گرداند. خروجی این وب سرویس استان، شهر و آدرس است
- *
- * @param latitude طول جغرافیایی
- * @param longitude عرض جغرافیایی
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع GeoToAddressRes است
+ * @param latitude مختصات Latitude
+ * @param longitude مختصات Longitude
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.city
  */
-export async function geoToAddress(
+export function geoToAddress(
   latitude: number,
   longitude: number,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<GeoToAddressRes>> {
   return request<GeoToAddressRes>(URL, { latitude, longitude }, timeout);
 }

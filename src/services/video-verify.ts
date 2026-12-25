@@ -1,6 +1,6 @@
 /**
- * API.IR TypeScript SDK — احراز ویدئویی بایومتریک
- * سرویس VideoVerify: احراز هویت بایومتریک ویدئویی با زنده‌سنجی و تطبیق گفتار
+ * API.IR TypeScript SDK
+ * احراز ویدئویی بایومتریک
  *
  * @see https://api.ir
  */
@@ -9,31 +9,29 @@ import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/VideoVerify";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — ارسال ویدئوی Base64 تا ۵ مگابایت و پردازش بایومتریک زمان‌بر */
-const DEFAULT_TIMEOUT = 120;
-
 /** ورودی سرویس VideoVerify */
 export interface VideoVerifyInput {
   /** کد ملی */
   nationalCode: string;
-  /** تاریخ تولد به فرمت : 1370/1/1 */
+  /** تاریخ تولد شمسی با قالب 1370/1/1 */
   birthDate: string;
-  /** سریال پشت کارت ملی یا رهیگیری رسید کارت ملی */
+  /** سریال پشت کارت ملی یا کد رهگیری رسید آن؛ دست‌کم ۵ نویسه */
   serialNumber: string;
-  /** ویدئوی سلفی کاربر به صورت بیس64 و حداکثر 5مگابایت */
+  /** ویدئوی سلفی با قالب Base64، حداکثر ۵ مگابایت */
   videoBase64: string;
-  /** متنی تصادفی که فرد در زمان ضبط می خواند و از متد VideoSpeechText دریافت کنید */
+  /** متنی که کاربر هنگام ضبط ویدئو می‌خواند؛ دست‌کم ۱۰ نویسه */
   speechText: string;
-  /** حد آستانه تطبیق چهره (پیش‌فرض 80) */
+  /** حد آستانه‌ی تطبیق چهره */
   matchingThreshold?: number;
-  /** حد آستانه زنده سنجی (پیش‌فرض 80) */
+  /** حد آستانه‌ی زنده‌سنجی */
   livenessThreshold?: number;
-  /** حد آستانه تطبیق گفتار (پیش‌فرض 50) */
+  /** حد آستانه‌ی تطبیق گفتار */
   speechThreshold?: number;
-  /** مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۱۲۰ ثانیه — ارسال ویدئوی Base64 تا ۵ مگابایت و پردازش بایومتریک زمان‌بر */
+  /** مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری */
   timeout?: number;
 }
 
+/** نتیجه‌ی احراز ویدئویی بایومتریک */
 export interface VideoVerifyRes {
   /** میزان تطبیق چهره */
   matchingScore: number;
@@ -52,23 +50,12 @@ export interface VideoVerifyRes {
 }
 
 /**
- * احراز ویدئویی بایومتریک
+ * احراز هویت بایومتریک ویدئویی با تطبیق چهره، زنده‌سنجی و گفتار
  *
- * احراز هویت بایومتریک +Live، نوعی احراز بایومتریک ویدئویی است که فیلم کوتاه از چهره فرد گرفته شده و با اطلاعات هویتی و تصویر کارت ملی وی مقایسه می گردد و در نهایت تطبیق انها اعلام می شود و زنده سنجی کاربر را انجام می دهد + امکان خواندن متنی به جهت آگاهی کاربر و اعلام کاربر را دارد
- *
- * @param input ورودی سرویس (8 فیلد، به‌همراه timeout اختیاری)
- * @returns مقدار data از نوع VideoVerifyRes است
+ * @param input ورودی سرویس و مقدار اختیاری timeout
+ * @returns نتیجه در data، مثل data.isPassed
  */
-export async function videoVerify(input: VideoVerifyInput): Promise<ApiResult<VideoVerifyRes>> {
-  const body = {
-    nationalCode: input.nationalCode,
-    birthDate: input.birthDate,
-    serialNumber: input.serialNumber,
-    videoBase64: input.videoBase64,
-    speechText: input.speechText,
-    matchingThreshold: input.matchingThreshold ?? 80,
-    livenessThreshold: input.livenessThreshold ?? 80,
-    speechThreshold: input.speechThreshold ?? 50,
-  };
-  return request<VideoVerifyRes>(URL, body, input.timeout ?? DEFAULT_TIMEOUT);
+export function videoVerify(input: VideoVerifyInput): Promise<ApiResult<VideoVerifyRes>> {
+  const { timeout, ...body } = input;
+  return request<VideoVerifyRes>(URL, body, timeout);
 }

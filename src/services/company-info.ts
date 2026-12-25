@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — استعلام شخص حقوقی
- * سرویس CompanyInfo: اطلاعات ثبتی شخص حقوقی با شناسه ملی
+ * API.IR TypeScript SDK
+ * استعلام شخص حقوقی
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/CompanyInfo";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی استعلام شخص حقوقی */
 export interface CompanyInfoRes {
   /** نوع شرکت */
   companyType: string | null;
@@ -39,17 +36,15 @@ export interface CompanyInfoRes {
 }
 
 /**
- * استعلام شخص حقوقی
- *
- * این وب سرویس با دریافت شناسه ملی، اطلاعات ثبتی آن شخص حقوقی ( شرکت یا موسسه یا سازمان) را استعلام می نماید. این سرویس برای اعتبار سنجی و استعلام دقیق مشخصات شخص حقوقی کاربرد دارد
+ * استعلام اطلاعات ثبتی شخص حقوقی با شناسه ملی
  *
  * @param nationalID شناسه ملی شرکت
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع CompanyInfoRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.name
  */
-export async function companyInfo(
+export function companyInfo(
   nationalID: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<CompanyInfoRes>> {
   return request<CompanyInfoRes>(URL, { nationalID }, timeout);
 }

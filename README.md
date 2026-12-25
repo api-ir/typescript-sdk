@@ -1,11 +1,12 @@
-# SDK رسمی TypeScript پلتفرم api.ir
+<div dir="rtl">
 
-رابط رسمی پلتفرم **api.ir** برای Node.js 20+ و TypeScript 5 — ساده، خوانا و با تنها یک وابستگی.
-احراز هویت، استعلام‌های هویتی و بانکی، OTP پیامکی و صوتی و پیامک، همه با **یک کلید یکپارچه**.
+# کیت توسعه‌ی رسمی TypeScript برای api.ir
 
-> ⚠️ **این SDK فقط سمت سرور اجرا می‌شود.** توکن api.ir نباید هرگز به مرورگر برسد.
+با این SDK وب‌سرویس‌های api.ir را در هر پروژه‌ی سمت سرور Node.js، مثل Express، NestJS یا Next.js، فراخوانی کنید. این SDK فقط سمت سرور اجرا می‌شود.
 
-## فهرست
+نسخه‌ی `1.0.0`
+
+**فهرست مطالب**
 
 1. [معرفی api.ir](#۱-معرفی-apiir)
 2. [ثبت‌نام و دریافت کلید](#۲-ثبتنام-و-دریافت-کلید)
@@ -14,7 +15,7 @@
 5. [فهرست کامل وب‌سرویس‌ها](#۵-فهرست-کامل-وبسرویسها)
 6. [راهنمای هر سرویس](#۶-راهنمای-هر-سرویس)
 7. [سناریوهای پرکاربرد](#۷-سناریوهای-پرکاربرد)
-8. [تست بدون هزینه](#۸-تست-بدون-هزینه)
+8. [بررسی اتصال و کلید](#۸-بررسی-اتصال-و-کلید)
 9. [مدیریت خطا](#۹-مدیریت-خطا)
 10. [نکات امنیتی و عملیاتی](#۱۰-نکات-امنیتی-و-عملیاتی)
 11. [پشتیبانی و منابع](#۱۱-پشتیبانی-و-منابع)
@@ -23,7 +24,7 @@
 
 ## ۱. معرفی api.ir
 
-**api.ir** یک **پلتفرم جامع ارائه وب‌سرویس** است که احراز هویت، استعلام‌های هویتی و بانکی، OTP پیامکی و صوتی و پیامک را با **استاندارد واحد** و **پایداری بالا** از طریق **یک کلید یکپارچه** در اختیار شما می‌گذارد.
+پلتفرم ابری **api.ir** وب‌سرویس‌های **احراز هویت، استعلام هویتی و بانکی، کد تایید (OTP) و پیامک** را یکجا و با **یک کلید یکپارچه** در اختیار کسب‌وکار شما می‌گذارد. همه‌ی سرویس‌ها **ساختار RESTful یکسان** دارند؛ یک بار متصل می‌شوید و هر قابلیت تازه را با چند خط کد به نرم‌افزارتان اضافه می‌کنید. با **پایداری بالای ۹۹.۹٪**، زیرساختی مطمئن برای رشد کسب‌وکارتان دارید. همین امروز بدون هزینه‌ی اولیه شروع کنید و فقط به اندازه‌ی مصرف بپردازید.
 
 ### ویژگی‌های کلیدی
 
@@ -43,9 +44,9 @@
 
 ## ۲. ثبت‌نام و دریافت کلید
 
-1. **ثبت‌نام** — حساب کاربری خود را در `https://p.api.ir` بسازید؛ رایگان و **بدون هزینه‌ی اولیه**.
-2. **ساخت کلید** — وارد پنل `https://p.api.ir` شوید و کلید API بسازید. هر حساب **۵ کلید رایگان** و اتصال **۵ نرم‌افزار یا پلتفرم** دارد؛ کلید **آنی و لحظه‌ای** فعال می‌شود و **مدیریت IP و محدودیت برای هر کلید** از همان پنل انجام می‌شود.
-3. **قرار دادن کلید در SDK** — کلید را کپی کنید و در متغیر محیطی `APIIR_TOKEN` قرار دهید (فقط سمت سرور)، سپس به بخش [۳. شروع سریع](#۳-شروع-سریع) بروید. اعتبار حساب و **لاگ همه‌ی فراخوانی‌ها** نیز در همان پنل دیده می‌شود (**پرداخت به‌ازای مصرف**).
+1. **ثبت‌نام:** در پنل کاربری `https://p.api.ir` حساب رایگان بسازید؛ هزینه‌ی اولیه ندارد.
+2. **ساخت کلید:** در همان پنل یک کلید API بسازید. هر حساب **۵ کلید رایگان** دارد، کلید **آنی** فعال می‌شود و برای هر کلید می‌توانید **محدودیت IP** تعیین کنید.
+3. **قرار دادن کلید در SDK:** کلید را کپی کنید و در متغیر محیطی `APIIR_TOKEN` سمت سرور قرار دهید، سپس به بخش ۳ بروید. اعتبار حساب و لاگ همه‌ی فراخوانی‌ها در همان پنل دیده می‌شود.
 
 > برای هر نرم‌افزار یک کلید مجزا بسازید و پس از تحویل پروژه کلید را حذف کنید.
 
@@ -53,204 +54,216 @@
 
 ## ۳. شروع سریع
 
-**پیش‌نیاز:** Node.js 20+ و TypeScript 5.
+**پیش‌نیاز:** Node.js نسخه‌ی 22.19 به بالا
 
-> ⚠️ این SDK **فقط سمت سرور** اجرا می‌شود. توکن را هرگز در کد مرورگر، اپ موبایل یا متغیرهای عمومی (مثل `NEXT_PUBLIC_`) قرار ندهید.
+1. مخزن را دریافت کنید و بسازید:
 
-1. در `https://p.api.ir` ثبت‌نام کنید و کلید بسازید (بخش ۲).
-2. این پوشه را در پروژه‌ی خود کپی کنید (یا `npm install` را داخل آن اجرا کنید).
-3. کلید را در متغیر محیطی قرار دهید:
+</div>
 
-   ```bash
-   # Linux / macOS
-   export APIIR_TOKEN="کلید-شما"
+```bash
+git clone https://github.com/api-ir/typescript-sdk.git apiir
+cd apiir
+npm install
+npm run build
+```
 
-   # Windows PowerShell
-   $env:APIIR_TOKEN = "کلید-شما"
-   ```
+<div dir="rtl">
 
-4. وابستگی‌ها را نصب و نمونه را اجرا کنید:
+2. کلید را در متغیر محیطی `APIIR_TOKEN` قرار دهید. سه تنظیم SDK کنار هم در فایل `src/config.ts` است و `token` و `timeout` از کد هم قابل تغییرند:
 
-   ```bash
-   npm install
-   npm run example
-   ```
+</div>
 
-سه تنظیم SDK — `token`، `timeout` و `sslVerify` — کنار هم در [src/config.ts](src/config.ts) هستند. `timeout` علاوه بر آن در هر فراخوانی قابل تغییر است.
+```ts
+import { config } from "./src/index.js";
+
+config.token = "YOUR_API_TOKEN";
+config.timeout = 90;
+```
+
+<div dir="rtl">
+
+3. نمونه‌ی زیر را در ریشه‌ی همان پوشه اجرا کنید.
+
+> **هشدار:** این SDK را در کد سمت مرورگر به کار نبرید؛ کلید شما برای همه قابل دیدن می‌شود.
 
 ### نمونه کد شروع سریع
+
+این نمونه بررسی می‌کند که کد ملی و شماره موبایل متعلق به یک نفر باشند:
+
+</div>
 
 ```ts
 import { shahkar } from "./src/index.js";
 
-const result = await shahkar("0010007700", "09121001000");
+const result = await shahkar("0010007700", "09120000000", false);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تطابق تایید شد." : "❌ تطابق ندارد.");
+  console.log(result.data ? "تطابق دارد" : "تطابق ندارد");
 }
 ```
 
-این کد بدون هیچ تغییری (جز تنظیم `APIIR_TOKEN`) اجرا می‌شود و همان چیزی است که در [example.ts](example.ts) آمده است.
+<div dir="rtl">
 
 ### احراز هویت
 
-- احراز هویت با استاندارد **Bearer Token** انجام می‌شود. کلید از پنل کاربری `https://p.api.ir` ساخته می‌شود (**۵ کلید رایگان** برای هر حساب).
-- شما فقط متغیر محیطی `APIIR_TOKEN` (یا مقدار `config.token` در [src/config.ts](src/config.ts)) را تنظیم می‌کنید؛ SDK آن را به‌صورت خودکار در هدر `Authorization: Bearer {token}` **همه‌ی درخواست‌ها** قرار می‌دهد.
-- **هیچ تابع سرویسی پارامتر توکن ندارد.**
-- کلید نامعتبر یا تنظیم‌نشده با `success === false` و `code === 401` برمی‌گردد (بخش [۹. مدیریت خطا](#۹-مدیریت-خطا)).
-- محدودیت IP برای هر کلید از همان پنل قابل تنظیم است. توکن هرگز نباید به مرورگر برسد.
+کلید را در پنل `https://p.api.ir` بسازید و در متغیر محیطی `APIIR_TOKEN` یا مقدار `token` فایل `config.ts` قرار دهید؛ همیشه سمت سرور. SDK آن را در هدر `Authorization` همه‌ی درخواست‌ها می‌فرستد و هیچ سرویسی پارامتر کلید ندارد. کلید تنظیم‌نشده یا نامعتبر، خروجی ناموفق با کد `401` می‌دهد. کلید را فقط سمت سرور نگه دارید.
 
-### مهلت پاسخ (timeout)
+### تنظیم Timeout
 
-- واحد همه‌جا **ثانیه** است: در `config.ts`، در فایل‌های سرویس و در آرگومان توابع.
-- `config.timeout` (پیش‌فرض `30`) مهلت سراسری **سرویس‌های سبک** است.
-- هر سرویس `DEFAULT_TIMEOUT` مخصوص خودش را دارد: سرویس‌های سبک از `config.timeout` می‌خوانند؛ سرویس‌های حجیم (ارسال گروهی، Base64، هوش مصنوعی) مقدار بزرگ‌تر `60` یا `120` دارند. مقدار و دلیل هر سرویس در بخش ۶ آمده است.
-- در هر فراخوانی می‌توانید مهلت را با **آرگومان آخر** `timeout` (یا فیلد `timeout` در آبجکت ورودی) تغییر دهید:
+مقدار سراسری **۹۰ ثانیه** است و با مقدار `timeout` در `config.ts` تغییر می‌کند. برای تغییر آن در یک فراخوانی، آرگومان آخر یا فیلد `timeout` ورودی را بر حسب ثانیه بدهید:
 
-  ```ts
-  const result = await shahkar("0010007700", "09121001000", false, 10); // ۱۰ ثانیه فقط برای همین فراخوانی
-  ```
+</div>
 
-- وقتی مهلت تمام شود، خروجی همان `ApiResult<T>` با `success === false` و متن خطا در `message` است؛ Promise **هرگز reject نمی‌شود**.
+```ts
+import { shahkar } from "./src/index.js";
+
+const result = await shahkar("0010007700", "09120000000", false, 20);
+```
+
+<div dir="rtl">
+
+با پایان این زمان، خروجی ناموفق است و دلیل آن در `message` می‌آید؛ هیچ استثنایی پرتاب نمی‌شود.
 
 ### اعتبارسنجی SSL
 
-- `config.sslVerify` پیش‌فرض `true` است و گواهی سرور `s.api.ir` را بررسی می‌کند.
-- این تنظیم **سراسری** است، برای همه‌ی توابع یکسان اعمال می‌شود و به‌ازای هر فراخوانی قابل تغییر نیست؛ هیچ تابع سرویسی پارامتر SSL ندارد.
-- چون `Agent` یک بار در سطح ماژول ساخته می‌شود، مقدار آن باید **قبل از اولین import هسته** در `config.ts` تنظیم شده باشد.
-- فقط اگر محیط داخلی شما خطای گواهی می‌دهد و **فقط به‌صورت موقت** آن را `false` کنید. راه‌حل درست نصب گواهی معتبر روی سرور است.
-- ⚠️ خاموش کردن آن امنیت ارتباط را از بین می‌برد و فقط در Node کار می‌کند (با `Agent` از پکیج `undici`).
+مقدار `sslVerify` در `config.ts` پیش‌فرض فعال است و برای همه‌ی سرویس‌ها یکسان اعمال می‌شود. این مقدار باید در خود فایل و پیش از اولین import تنظیم شود. راه‌حل درست خطای گواهی، به‌روزرسانی Node.js یا گواهی‌های ریشه‌ی سرور است.
+
+> **هشدار:** خاموش کردن اعتبارسنجی SSL کلید و داده‌های شما را در معرض شنود قرار می‌دهد. فقط به‌صورت موقت و برای عیب‌یابی از آن استفاده کنید.
 
 ---
 
 ## ۴. قرارداد خروجی
 
-هر تابع سرویس **همیشه** یک شیء با همین چهار فیلد برمی‌گرداند:
+همه‌ی سرویس‌ها در هر شرایطی یک `Promise` از `ApiResult` با این چهار عضو برمی‌گردانند:
 
-```ts
-export interface ApiResult<T> {
-  /** فقط وقتی true است که سرویس هم true برگردانده باشد */
-  success: boolean;
-  /** فیلد code سرویس */
-  code: number;
-  /** در حالت خطا هرگز null نیست */
-  message: string | null;
-  /** فیلد data سرویس */
-  data: T | null;
-}
-```
+| عضو | نوع | معنا |
+|---|---|---|
+| `success` | `boolean` | فقط وقتی `true` است که سرویس موفق اعلام کرده باشد |
+| `code` | `number` | کد سرویس؛ پیش از دریافت پاسخ `0` |
+| `message` | `string` یا `null` | پیام سرویس یا دلیل خطا؛ اگر سرویس پیامی نفرستد خالی است |
+| `data` | نوع همان سرویس یا `null` | نتیجه‌ی سرویس؛ در حالت خطا معمولاً خالی |
 
 > **همیشه اول `success` را بررسی کنید، سپس در صورت `null` نبودن `data`، مقدار آن را بخوانید.**
 
-الگوی استاندارد:
+الگوی استاندارد استفاده:
+
+</div>
 
 ```ts
-const result = await personInfo("0010007700", "1371/1/1");
+import { shahkar } from "./src/index.js";
 
-if (!result.success || result.data === null) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+const result = await shahkar("0010007700", "09120000000", false);
+
+if (!result.success) {
+  console.log(result.message);
 } else {
-  console.log(`${result.data.firstName} ${result.data.lastName}`);
+  const data = result.data;
+  console.log(data);
 }
 ```
 
-- **هیچ تابعی `throw` نمی‌کند**؛ بنابراین `try/catch` لازم نیست.
-- در هر شرایطی — خطای شبکه، پایان مهلت، پاسخ غیر ۲۰۰، پاسخ غیرقابل تبدیل — همین شیء برمی‌گردد و اگر خطایی رخ داده باشد، متن آن در `message` است.
-- کد HTTP در خروجی وجود ندارد؛ پاسخ سرور با هر کد HTTP به همین قالب تبدیل می‌شود.
+<div dir="rtl">
+
+موفق بودن یعنی درخواست پردازش شده است، نه مثبت بودن نتیجه. در سرویس‌های تطبیق، `success` برابر `true` و `data` برابر `false` یعنی «تطابق ندارد».
 
 ---
 
 ## ۵. فهرست کامل وب‌سرویس‌ها
 
-همه‌ی ۶۷ متد OpenAPI به همان ترتیب، بدون دسته‌بندی:
+همه‌ی ۷۲ سرویس به ترتیب مستندات رسمی:
 
 | سرویس | نام فارسی | شرح مختصر | پیاده‌سازی |
 |---|---|---|---|
 | `Echo` | Echo | تست و پیاده‌سازی رایگان با ساختاری یکسان با سایر وب‌سرویس‌ها | [echo.ts](src/services/echo.ts) |
-| `Shahkar` | احراز هویت شاهکار | تطبیق کد ملی با شماره موبایل به‌صورت رمزشده، حقیقی و حقوقی | [shahkar.ts](src/services/shahkar.ts) |
-| `ShahkarLite` | احراز هویت شاهکار Lite | نسخه سبک شاهکار مناسب کسب‌وکارهای کوچک | [shahkar-lite.ts](src/services/shahkar-lite.ts) |
-| `ShahkarPro` | احراز هویت شاهکار Pro | شاهکار با پایداری بالاتر برای سازمان‌ها و کسب‌وکارهای بزرگ | [shahkar-pro.ts](src/services/shahkar-pro.ts) |
-| `PersonInfo` | استعلام مشخصات هویتی | مشخصات هویتی و زنده بودن فرد با کد ملی و تاریخ تولد | [person-info.ts](src/services/person-info.ts) |
-| `PersonData` | استعلام مشخصات هویتی 2 | مشخصات هویتی به‌همراه عکس کارت ملی از ثبت احوال | [person-data.ts](src/services/person-data.ts) |
-| `CardMatch` | تطبیق کد ملی با کارت بانکی | تطبیق کد ملی با شماره کارت بانکی | [card-match.ts](src/services/card-match.ts) |
-| `CardMobileMatch` | تطبیق کارت بانکی با موبایل | تطبیق شماره موبایل با کارت بانکی | [card-mobile-match.ts](src/services/card-mobile-match.ts) |
-| `IbanMatch` | تطبیق کد ملی با شبا | تطبیق کد ملی با شماره شبا | [iban-match.ts](src/services/iban-match.ts) |
-| `IbanMatchPro` | تطبیق کد ملی با شبا پرو (سیاح) | تطبیق کد ملی با شبا بدون تاریخ تولد | [iban-match-pro.ts](src/services/iban-match-pro.ts) |
-| `Call` | وب سرویس تماس تلفنی | تماس تلفنی با فایل صوتی به شماره‌های ثابت و همراه | [call.ts](src/services/call.ts) |
-| `CallOTP` | وب سرویس OTP تلفنی | اعلام کد یک‌بارمصرف از طریق تماس تلفنی | [call-otp.ts](src/services/call-otp.ts) |
-| `CallOTPalt` | وب سرویس OTP تلفنی alt | OTP تلفنی با شبکه مجزا به‌عنوان پشتیبان CallOTP | [call-otp-alt.ts](src/services/call-otp-alt.ts) |
-| `SmsOTP` | وب سرویس OTP پیامکی | ارسال کد یک‌بارمصرف پیامکی با خط ۸ رقمی به تمامی شماره‌ها | [sms-otp.ts](src/services/sms-otp.ts) |
-| `SendSms` | ارسال پیامک خدماتی | ارسال پیامک خدماتی با خط اختصاصی به لیست شماره‌ها | [send-sms.ts](src/services/send-sms.ts) |
-| `VideoVerifySpeechText` | دریافت متن تصادفی ورودی احراز ویدئویی | تولید متن تصادفی برای خواندن در احراز ویدئویی | [video-verify-speech-text.ts](src/services/video-verify-speech-text.ts) |
-| `VideoVerify` | احراز ویدئویی بایومتریک | احراز هویت بایومتریک ویدئویی با زنده‌سنجی و تطبیق گفتار | [video-verify.ts](src/services/video-verify.ts) |
-| `Enamad` | استعلام دارنده اینماد | وضعیت نماد اعتماد الکترونیکی یک وب‌سایت | [enamad.ts](src/services/enamad.ts) |
-| `IsHoliday` | استعلام تعطیلی امروز | تعیین تعطیل بودن امروز | [is-holiday.ts](src/services/is-holiday.ts) |
-| `Wallpaper` | وب سرویس بگراند پویا برنامه | تصویر بک‌گراند روزانه از سراسر جهان | [wallpaper.ts](src/services/wallpaper.ts) |
-| `IPLocation` | وب سرویس تشخیص موقعیت IP | موقعیت جغرافیایی یک IP | [ip-location.ts](src/services/ip-location.ts) |
-| `CheckEmail` | اعتبار سنجی ایمیل | صحت آدرس و فعال بودن ایمیل | [check-email.ts](src/services/check-email.ts) |
-| `IPIsIran` | وب سرویس تشخیص IP ایرانی | ایرانی بودن IP کاربر | [ip-is-iran.ts](src/services/ip-is-iran.ts) |
-| `MyIP` | وب سرویس دریافت IP برنامه (کلاینت) | دریافت IP برنامه (کلاینت) | [my-ip.ts](src/services/my-ip.ts) |
-| `BankAccountInfo` | استعلام شبا با شماره حساب | دریافت شبا از شماره حساب بانکی | [bank-account-info.ts](src/services/bank-account-info.ts) |
-| `BankCardInfo` | استعلام مشخصات کارت بانکی | نام دارنده، شبا و شماره حساب از شماره کارت | [bank-card-info.ts](src/services/bank-card-info.ts) |
-| `CardInfo` | استعلام نام مالک کارت بانکی | نام صاحب کارت بانکی | [card-info.ts](src/services/card-info.ts) |
-| `CardToIban` | سرویس تبدیل کارت به شبا | مشخصات شبای یک کارت بانکی | [card-to-iban.ts](src/services/card-to-iban.ts) |
-| `IbanInfo` | استعلام نام دارنده شبا | نام شخص، نام بانک و وضعیت فعال بودن شبا | [iban-info.ts](src/services/iban-info.ts) |
-| `CompanyInfo` | استعلام شخص حقوقی | اطلاعات ثبتی شخص حقوقی با شناسه ملی | [company-info.ts](src/services/company-info.ts) |
-| `CompanyMembers` | استعلام اعضای هیئت مدیره | اعضای هیئت مدیره و سهامداران شرکت | [company-members.ts](src/services/company-members.ts) |
-| `CompanyNewspapers` | استعلام اگهی های روزنامه رسمی | آگهی‌های روزنامه رسمی و محلی شرکت | [company-newspapers.ts](src/services/company-newspapers.ts) |
-| `CompanySignatories` | استعلام صاحبین حق امضا شرکت‌ها | صاحبان حق امضای شرکت طبق روزنامه رسمی | [company-signatories.ts](src/services/company-signatories.ts) |
-| `TaxRecords` | استعلام پرونده ها مالیاتی | پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی و حقوقی | [tax-records.ts](src/services/tax-records.ts) |
+| `Shahkar` | احراز هویت شاهکار | تطبیق کد ملی با شماره موبایل؛ استعلام رمزشده، پشتیبانی از اشخاص حقوقی | [shahkar.ts](src/services/shahkar.ts) |
+| `ShahkarLite` | احراز هویت شاهکار Lite | نسخه Lite شاهکار؛ تطبیق کد ملی با موبایل، مناسب کسب‌وکارهای کوچک | [shahkar-lite.ts](src/services/shahkar-lite.ts) |
+| `ShahkarPro` | احراز هویت شاهکار Pro | نسخه Pro شاهکار با پایداری بالاتر، مناسب سازمان‌ها و کسب‌وکارهای بزرگ | [shahkar-pro.ts](src/services/shahkar-pro.ts) |
+| `PersonInfo` | استعلام مشخصات هویتی | استعلام مشخصات هویتی و زنده بودن فرد با کد ملی و تاریخ تولد | [person-info.ts](src/services/person-info.ts) |
+| `PersonData` | استعلام مشخصات هویتی 2 | استعلام مشخصات هویتی و زنده بودن به‌همراه عکس کارت ملی | [person-data.ts](src/services/person-data.ts) |
+| `CardMatch` | تطبیق کد ملی با کارت بانکی | اطمینان از تعلق کارت بانکی به کد ملی مشتری | [card-match.ts](src/services/card-match.ts) |
+| `CardMobileMatch` | تطبیق کارت بانکی با موبایل | اطمینان از تعلق کارت بانکی به شماره موبایل مشتری | [card-mobile-match.ts](src/services/card-mobile-match.ts) |
+| `IbanMatch` | تطبیق کد ملی با شبا | اطمینان از تعلق شماره شبا به کد ملی مشتری | [iban-match.ts](src/services/iban-match.ts) |
+| `IbanMatchPro` | تطبیق کد ملی با شبا پرو (سیاح) | تطبیق شبا با کد ملی بدون تاریخ تولد (سیاح) | [iban-match-pro.ts](src/services/iban-match-pro.ts) |
+| `Call` | وب سرویس تماس تلفنی | برقراری تماس تلفنی و پخش پیام صوتی برای فهرستی از شماره‌ها | [call.ts](src/services/call.ts) |
+| `CallOTP` | وب سرویس OTP تلفنی | اعلام کد یک‌بارمصرف از طریق تماس تلفنی، پشتیبان پیامک | [call-otp.ts](src/services/call-otp.ts) |
+| `CallOTPalt` | وب سرویس OTP تلفنی alt | اعلام کد یک‌بارمصرف با تماس تلفنی روی شبکه‌ی مجزا، پشتیبان CallOTP | [call-otp-alt.ts](src/services/call-otp-alt.ts) |
+| `SmsOTP` | وب سرویس OTP پیامکی | ارسال کد یا رمز یک‌بارمصرف پیامکی به تمامی شماره‌ها | [sms-otp.ts](src/services/sms-otp.ts) |
+| `SendSms` | ارسال پیامک خدماتی | ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها | [send-sms.ts](src/services/send-sms.ts) |
+| `VideoVerify` | احراز ویدئویی بایومتریک | احراز هویت بایومتریک ویدئویی با تطبیق چهره، زنده‌سنجی و گفتار | [video-verify.ts](src/services/video-verify.ts) |
+| `Enamad` | استعلام دارنده اینماد | استعلام وضعیت نماد اعتماد الکترونیکی یک وب‌سایت | [enamad.ts](src/services/enamad.ts) |
+| `EducationalExemption` | استعلام معافیت تحصیلی | استعلام وضعیت معافیت تحصیلی و تاریخ شروع و پایان آن | [educational-exemption.ts](src/services/educational-exemption.ts) |
+| `IsHoliday` | استعلام تعطیلی امروز | تعیین تعطیل بودن امروز برای اجرا یا توقف سرویس‌ها | [is-holiday.ts](src/services/is-holiday.ts) |
+| `VehicleInfoOtp` | سرویس رمز OTP دریافت مشخصات و مدل خودرو | ارسال کد یک‌بارمصرف به مالک خودرو، پیش‌نیاز `VehicleInfo` | [vehicle-info-otp.ts](src/services/vehicle-info-otp.ts) |
+| `VehicleInfo` | احراز مالکیت و مشخصات و مدل خودرو | استعلام مدل، سیستم، کاربری و رنگ خودرو با کد یک‌بارمصرف مالک | [vehicle-info.ts](src/services/vehicle-info.ts) |
+| `Wallpaper` | وب سرویس بگراند پویا برنامه | دریافت روزانه‌ی تصویر پس‌زمینه‌ی جدید برای نرم‌افزار یا سایت | [wallpaper.ts](src/services/wallpaper.ts) |
+| `IPLocation` | وب سرویس تشخیص موقعیت IP | دریافت موقعیت جغرافیایی یک IP | [ip-location.ts](src/services/ip-location.ts) |
+| `CheckEmail` | اعتبار سنجی ایمیل | استعلام صحت آدرس و فعال بودن یک ایمیل | [check-email.ts](src/services/check-email.ts) |
+| `IPIsIran` | وب سرویس تشخیص IP ایرانی | تشخیص ایرانی بودن IP کاربر | [ip-is-iran.ts](src/services/ip-is-iran.ts) |
+| `MyIP` | وب سرویس دریافت IP برنامه (کلاینت) | دریافت IP برنامه برای بررسی اتصال و تنظیم محدودیت IP کلیدها | [my-ip.ts](src/services/my-ip.ts) |
+| `BankAccountInfo` | استعلام شبا با شماره حساب | استعلام شماره شبای متعلق به یک شماره حساب بانکی | [bank-account-info.ts](src/services/bank-account-info.ts) |
+| `BankCardInfo` | استعلام مشخصات کارت بانکی | استعلام نام دارنده، شماره شبا و شماره حساب از شماره کارت | [bank-card-info.ts](src/services/bank-card-info.ts) |
+| `CardInfo` | استعلام نام مالک کارت بانکی | استعلام نام صاحب یک کارت بانکی | [card-info.ts](src/services/card-info.ts) |
+| `CardToIban` | سرویس تبدیل کارت به شبا | دریافت مشخصات شبای یک کارت بانکی | [card-to-iban.ts](src/services/card-to-iban.ts) |
+| `IbanInfo` | استعلام نام دارنده شبا | استعلام نام شخص، نام بانک و فعال بودن شبا | [iban-info.ts](src/services/iban-info.ts) |
+| `CompanyInfo` | استعلام شخص حقوقی | استعلام اطلاعات ثبتی شخص حقوقی با شناسه ملی | [company-info.ts](src/services/company-info.ts) |
+| `CompanyMembers` | استعلام اعضای هیئت مدیره | فهرست اعضای هیئت مدیره و سهامداران شرکت با سمت‌ها | [company-members.ts](src/services/company-members.ts) |
+| `CompanyNewspapers` | استعلام اگهی های روزنامه رسمی | استعلام آگهی‌های منتشرشده‌ی شرکت در روزنامه‌های رسمی | [company-newspapers.ts](src/services/company-newspapers.ts) |
+| `CompanySignatories` | استعلام صاحبین حق امضا شرکت‌ها | فهرست صاحبان حق امضای شرکت طبق روزنامه رسمی | [company-signatories.ts](src/services/company-signatories.ts) |
+| `TaxRecords` | استعلام پرونده ها مالیاتی | استعلام پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی و حقوقی | [tax-records.ts](src/services/tax-records.ts) |
 | `GeoToAddress` | تبدیل لوکیشن به آدرس | تبدیل مختصات جغرافیایی به استان، شهر و آدرس | [geo-to-address.ts](src/services/geo-to-address.ts) |
-| `PostalCodeInfo` | سرویس استعلام کدپستی | آدرس دقیق از کد پستی | [postal-code-info.ts](src/services/postal-code-info.ts) |
-| `PostalCodePro` | سرویس استعلام کدپستی نسخه Pro | آدرس دقیق از کد پستی به‌همراه لوکیشن | [postal-code-pro.ts](src/services/postal-code-pro.ts) |
-| `PostalTracking` | سرویس رهیگیری بسته پستی | وضعیت و رویدادهای مرسوله پستی با کد رهگیری | [postal-tracking.ts](src/services/postal-tracking.ts) |
-| `PostalCodeLocation` | سرویس دریافت لوکیشن با کدپستی | مختصات جغرافیایی یک کد پستی | [postal-code-location.ts](src/services/postal-code-location.ts) |
-| `ChatGPT` | وب سرویس Chat GPT | دسترسی به GPT نسخه ۴ | [chat-gpt.ts](src/services/chat-gpt.ts) |
+| `PostalCodeInfo` | سرویس استعلام کدپستی | استعلام آدرس دقیق یک کد پستی از پست | [postal-code-info.ts](src/services/postal-code-info.ts) |
+| `PostalCodePro` | سرویس استعلام کدپستی نسخه Pro | استعلام آدرس دقیق کد پستی به‌همراه موقعیت جغرافیایی | [postal-code-pro.ts](src/services/postal-code-pro.ts) |
+| `PostalTracking` | سرویس رهیگیری بسته پستی | پیگیری وضعیت و رویدادهای مرسوله‌ی پستی با کد رهگیری | [postal-tracking.ts](src/services/postal-tracking.ts) |
+| `PostalCodeLocation` | سرویس دریافت لوکیشن با کدپستی | دریافت موقعیت جغرافیایی یک کد پستی | [postal-code-location.ts](src/services/postal-code-location.ts) |
+| `ChatGPT` | وب سرویس Chat GPT | دسترسی به GPT نسخه ۴ برای پردازش متن | [chat-gpt.ts](src/services/chat-gpt.ts) |
 | `TextToSpeech` | تبدیل متن به صوت با هوش مصنوعی بومی | تبدیل متن کوتاه به صوت با هوش مصنوعی بومی | [text-to-speech.ts](src/services/text-to-speech.ts) |
-| `Sana` | استعلام سامانه ثنا | داشتن یا نداشتن شماره ثنا | [sana.ts](src/services/sana.ts) |
-| `UnpaidCheque` | استعلام تعداد چک برگشتی | تعداد و مبلغ چک‌های برگشتی | [unpaid-cheque.ts](src/services/unpaid-cheque.ts) |
-| `UnpaidChequeLite` | استعلام تعداد چک برگشتی Lite | فقط تعداد چک‌های برگشتی | [unpaid-cheque-lite.ts](src/services/unpaid-cheque-lite.ts) |
-| `UnpaidChequePro` | استعلام تعداد چک برگشتی پرو | تعداد، مبلغ و لیست چک‌های برگشتی به‌همراه شعبه | [unpaid-cheque-pro.ts](src/services/unpaid-cheque-pro.ts) |
-| `ChequeColor` | استعلام رنگ چک صیادی | رنگ چک صیادی صادرکننده | [cheque-color.ts](src/services/cheque-color.ts) |
-| `ChequeInfo` | استعلام مشخصات چک صیادی | مشخصات کامل چک با شناسه صیادی | [cheque-info.ts](src/services/cheque-info.ts) |
-| `License` | استعلام اعتبار مجوز شغلی | اعتبار مجوز شغلی (پروانه کسب) | [license.ts](src/services/license.ts) |
-| `MedicalLicense` | استعلام اعتبار پروانه پزشکی | اعتبار پروانه پزشکی | [medical-license.ts](src/services/medical-license.ts) |
-| `ActiveLoans` | استعلام تسهیلات فعال بانکی | تسهیلات و وام‌های فعال مشتری | [active-loans.ts](src/services/active-loans.ts) |
-| `PassportStatus` | استعلام وضعیت پاسپورت | اعتبار و وضعیت پاسپورت | [passport-status.ts](src/services/passport-status.ts) |
-| `DrivingScore` | استعلام نمره منفی گواهینامه | نمرات منفی ثبت‌شده روی گواهینامه رانندگی | [driving-score.ts](src/services/driving-score.ts) |
-| `DrivingLisense` | استعلام گواهینامه رانندگی قدیم | اعتبار گواهینامه رانندگی (نسخه قدیم) | [driving-lisense.ts](src/services/driving-lisense.ts) |
-| `DrivingLicense` | استعلام گواهینامه رانندگی جدید | اعتبار گواهینامه رانندگی (نسخه جدید) | [driving-license.ts](src/services/driving-license.ts) |
-| `MilitaryStatus` | استعلام خدمت سربازی | وضعیت نظام وظیفه با کد ملی و تاریخ تولد | [military-status.ts](src/services/military-status.ts) |
-| `ActivePlates` | استعلام پلاک های فعال | فهرست پلاک‌های فعال یک فرد | [active-plates.ts](src/services/active-plates.ts) |
-| `PlateHistory` | استعلام تاریخچه پلاک | تاریخچه کامل پلاک و مدل خودرو | [plate-history.ts](src/services/plate-history.ts) |
-| `VehicleCard` | استعلام کارت و سند خودرو | اطلاعات کارت خودرو و سند مالکیت | [vehicle-card.ts](src/services/vehicle-card.ts) |
-| `VehicleInfo` | استعلام مشخصات و مدل خودرو | شماره موتور، شاسی، VIN و مدل خودرو | [vehicle-info.ts](src/services/vehicle-info.ts) |
-| `VehicleViolation` | وب سرویس استعلام خلافی خودرو | میزان خلافی‌های خودرو | [vehicle-violation.ts](src/services/vehicle-violation.ts) |
-| `NationalityStatus` | استعلام وضعیت اتباع | اعتبار کارت اتباع از مراجع انتظامی | [nationality-status.ts](src/services/nationality-status.ts) |
-| `WatterBill` | وب سرویس قبض آب | وضعیت پرداخت قبض آب | [watter-bill.ts](src/services/watter-bill.ts) |
-| `WatterBillInfo` | وب سرویس قبض آب با جزئیات | قبض آب به‌همراه مشخصات مشترک | [watter-bill-info.ts](src/services/watter-bill-info.ts) |
-| `GasBill` | وب سرویس قبض گاز | وضعیت پرداخت و بدهی قبض گاز | [gas-bill.ts](src/services/gas-bill.ts) |
-| `GasBillInfo` | وب سرویس قبض گاز با جزئیات | قبض گاز به‌همراه مشخصات اشتراک | [gas-bill-info.ts](src/services/gas-bill-info.ts) |
-| `PowerBill` | وب سرویس قبض برق | وضعیت پرداخت قبض برق | [power-bill.ts](src/services/power-bill.ts) |
-| `PowerBillInfo` | وب سرویس قبض برق با جزئیات | قبض برق به‌همراه مشخصات مشترک | [power-bill-info.ts](src/services/power-bill-info.ts) |
+| `Sana` | استعلام سامانه ثنا | استعلام داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی | [sana.ts](src/services/sana.ts) |
+| `UnpaidCheque` | استعلام تعداد چک برگشتی | استعلام تعداد و مبلغ چک‌های برگشتی (سطح ۲) | [unpaid-cheque.ts](src/services/unpaid-cheque.ts) |
+| `UnpaidChequeLite` | استعلام تعداد چک برگشتی Lite | استعلام فقط تعداد چک‌های برگشتی فرد | [unpaid-cheque-lite.ts](src/services/unpaid-cheque-lite.ts) |
+| `UnpaidChequePro` | استعلام تعداد چک برگشتی پرو | استعلام تعداد، مبلغ و فهرست چک‌های برگشتی با شعبه | [unpaid-cheque-pro.ts](src/services/unpaid-cheque-pro.ts) |
+| `ChequeColor` | استعلام رنگ چک صیادی | استعلام رنگ چک صیادی برای سنجش ریسک معامله | [cheque-color.ts](src/services/cheque-color.ts) |
+| `ChequeInfo` | استعلام مشخصات چک صیادی | استعلام مشخصات کامل چک صیادی با شناسه چک | [cheque-info.ts](src/services/cheque-info.ts) |
+| `License` | استعلام اعتبار مجوز شغلی | استعلام اعتبار مجوز شغلی (پروانه کسب) با کد پیگیری | [license.ts](src/services/license.ts) |
+| `MedicalLicense` | استعلام اعتبار پروانه پزشکی | استعلام اعتبار پروانه پزشکی | [medical-license.ts](src/services/medical-license.ts) |
+| `ActiveLoans` | استعلام تسهیلات فعال بانکی | استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات | [active-loans.ts](src/services/active-loans.ts) |
+| `PassportStatus` | استعلام وضعیت پاسپورت | استعلام اعتبار و وضعیت گذرنامه‌ی فرد | [passport-status.ts](src/services/passport-status.ts) |
+| `DrivingScore` | استعلام نمره منفی گواهینامه | استعلام نمره منفی گواهینامه و اجازه‌ی رانندگی | [driving-score.ts](src/services/driving-score.ts) |
+| `DrivingLicense` | استعلام گواهینامه رانندگی جدید | استعلام اعتبار گواهینامه رانندگی (نسخه جدید) | [driving-license.ts](src/services/driving-license.ts) |
+| `MilitaryStatus` | استعلام خدمت سربازی | استعلام وضعیت نظام وظیفه با کد ملی و تاریخ تولد | [military-status.ts](src/services/military-status.ts) |
+| `ActivePlatesPro` | استعلام پلاک های فعال پرو | فهرست پلاک‌های فعال فرد فقط با کد ملی، همراه با محل شماره‌گذاری | [active-plates-pro.ts](src/services/active-plates-pro.ts) |
+| `ActivePlates` | استعلام پلاک های فعال | فهرست پلاک‌های فعال فرد با وضعیت فک و تاریخ | [active-plates.ts](src/services/active-plates.ts) |
+| `PlateHistory` | استعلام تاریخچه پلاک | تاریخچه‌ی پلاک، مدل خودرو و تاریخ نصب و فک | [plate-history.ts](src/services/plate-history.ts) |
+| `VehicleDocument` | استعلام کارت و سند خودرو | استعلام وضعیت کارت خودرو و سند مالکیت | [vehicle-document.ts](src/services/vehicle-document.ts) |
+| `TechnicalInspection` | وب سرویس معاینه فنی خودرو | استعلام معاینه فنی خودرو یا موتورسیکلت و تاریخ انقضای آن | [technical-inspection.ts](src/services/technical-inspection.ts) |
+| `VehicleViolationSummary` | وب سرویس استعلام جمعی خلافی خودرو | استعلام جمع خلافی‌های خودرو با شناسه قبض و پرداخت | [vehicle-violation-summary.ts](src/services/vehicle-violation-summary.ts) |
+| `VehicleViolation` | وب سرویس استعلام خلافی خودرو | استعلام خلافی‌های خودرو با جزئیات هر تخلف | [vehicle-violation.ts](src/services/vehicle-violation.ts) |
+| `NationalityStatus` | استعلام وضعیت اتباع | استعلام اعتبار کارت اتباع از مراجع انتظامی | [nationality-status.ts](src/services/nationality-status.ts) |
+| `WatterBill` | وب سرویس قبض آب | بررسی وضعیت پرداخت و بدهی قبض آب | [watter-bill.ts](src/services/watter-bill.ts) |
+| `WatterBillInfo` | وب سرویس قبض آب با جزئیات | وضعیت پرداخت قبض آب به‌همراه مشخصات مشترک | [watter-bill-info.ts](src/services/watter-bill-info.ts) |
+| `GasBill` | وب سرویس قبض گاز | بررسی وضعیت پرداخت و بدهی قبض گاز | [gas-bill.ts](src/services/gas-bill.ts) |
+| `GasBillInfo` | وب سرویس قبض گاز با جزئیات | وضعیت پرداخت قبض گاز به‌همراه مشخصات اشتراک | [gas-bill-info.ts](src/services/gas-bill-info.ts) |
+| `PowerBill` | وب سرویس قبض برق | بررسی وضعیت پرداخت و بدهی قبض برق | [power-bill.ts](src/services/power-bill.ts) |
+| `PowerBillInfo` | وب سرویس قبض برق با جزئیات | وضعیت پرداخت قبض برق به‌همراه مشخصات مشترک | [power-bill-info.ts](src/services/power-bill-info.ts) |
+| `MobileBill` | وب سرویس قبض موبایل | بررسی وضعیت پرداخت و بدهی قبض موبایل | [mobile-bill.ts](src/services/mobile-bill.ts) |
+| `TelBill` | وب سرویس قبض تلفن ثابت | بررسی وضعیت پرداخت و بدهی قبض تلفن ثابت | [tel-bill.ts](src/services/tel-bill.ts) |
 
 ---
 
 ## ۶. راهنمای هر سرویس
 
-در همه‌ی نمونه‌ها `result` از نوع `ApiResult<T>` است و ابتدا `success` بررسی می‌شود. مقادیر نمونه همان مقادیر نمونه‌ی OpenAPI هستند.
+همه‌ی سرویس‌ها به‌جز `Echo` از اعتبار حساب مصرف می‌کنند. همه‌ی توابع و تایپ‌ها از `index.ts` وارد می‌شوند.
 
-### ۱. Echo — Echo
+### Echo — Echo
 
-`POST https://s.api.ir/api/Sandbox/Echo` · پیاده‌سازی: [echo.ts](src/services/echo.ts)
-
-**کاربرد:** تست و پیاده‌سازی رایگان با ساختاری یکسان با سایر وب‌سرویس‌ها.
+تست و پیاده‌سازی رایگان با ساختاری یکسان با سایر وب‌سرویس‌ها.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `name` | `string` | بله | نام شما؟ | `"علی"` |
+| `name` | رشته | بله | نام شما | `علی` |
+
+</div>
 
 ```ts
 import { echo } from "./src/index.js";
@@ -258,67 +271,81 @@ import { echo } from "./src/index.js";
 const result = await echo("علی");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.greeting);
 }
 ```
 
-**نمونه‌ی `data`** (`EchoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "greeting": "سلام علی",
   "job": "Developer",
-  "quirks": [],
+  "quirks": [
+    "..."
+  ],
   "tokenStatus": false
 }
 ```
 
-> **نکته:** این سرویس بدون هزینه است و برای بررسی صحت کلید مناسب است؛ فیلد `tokenStatus` در `data` وضعیت کلید شما را نشان می‌دهد.
+<div dir="rtl">
 
-### ۲. Shahkar — احراز هویت شاهکار
+**نکته:** این سرویس رایگان است و برای بررسی اتصال و کلید پیش از پیاده‌سازی مناسب است (بخش ۸).
 
-`POST https://s.api.ir/api/sw1/Shahkar` · پیاده‌سازی: [shahkar.ts](src/services/shahkar.ts)
+### احراز هویت شاهکار — Shahkar
 
-**کاربرد:** تطبیق کد ملی با شماره موبایل به‌صورت رمزشده، حقیقی و حقوقی.
+تطبیق کد ملی با شماره موبایل؛ استعلام رمزشده، پشتیبانی از اشخاص حقوقی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `mobile` | `string` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
-| `isCompany` | `boolean` | خیر (پیش‌فرض `false`) | حقوقی یا حقیقی | `false` |
+| `nationalCode` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `isCompany` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
+
+</div>
 
 ```ts
 import { shahkar } from "./src/index.js";
 
-const result = await shahkar("0010007700", "09120000000");
+const result = await shahkar("0010007700", "09120000000", false);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تطابق دارد" : "تطابق ندارد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-> **نکته:** برای اشخاص حقوقی، شناسه ملی را در `nationalCode` و `isCompany` را `true` بدهید.
+<div dir="rtl">
 
-### ۳. ShahkarLite — احراز هویت شاهکار Lite
+**نکته:** برای شخص حقوقی، شناسه ملی را در `nationalCode` و `true` را در `isCompany` بدهید.
 
-`POST https://s.api.ir/api/sw1/ShahkarLite` · پیاده‌سازی: [shahkar-lite.ts](src/services/shahkar-lite.ts)
+### احراز هویت شاهکار Lite — ShahkarLite
 
-**کاربرد:** نسخه سبک شاهکار مناسب کسب‌وکارهای کوچک.
+نسخه Lite شاهکار؛ تطبیق کد ملی با موبایل، مناسب کسب‌وکارهای کوچک.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `mobile` | `string` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+
+</div>
 
 ```ts
 import { shahkarLite } from "./src/index.js";
@@ -326,60 +353,72 @@ import { shahkarLite } from "./src/index.js";
 const result = await shahkarLite("0010007700", "09120000000");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تطابق دارد" : "تطابق ندارد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### ۴. ShahkarPro — احراز هویت شاهکار Pro
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/ShahkarPro` · پیاده‌سازی: [shahkar-pro.ts](src/services/shahkar-pro.ts)
+### احراز هویت شاهکار Pro — ShahkarPro
 
-**کاربرد:** شاهکار با پایداری بالاتر برای سازمان‌ها و کسب‌وکارهای بزرگ.
+نسخه Pro شاهکار با پایداری بالاتر، مناسب سازمان‌ها و کسب‌وکارهای بزرگ.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `mobile` | `string` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
-| `isCompany` | `boolean` | خیر (پیش‌فرض `false`) | حقوقی یا حقیقی | `false` |
+| `nationalCode` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `isCompany` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
+
+</div>
 
 ```ts
 import { shahkarPro } from "./src/index.js";
 
-const result = await shahkarPro("0010007700", "09120000000");
+const result = await shahkarPro("0010007700", "09120000000", false);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تطابق دارد" : "تطابق ندارد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-> **نکته:** برای اشخاص حقوقی، شناسه ملی را در `nationalCode` و `isCompany` را `true` بدهید.
+<div dir="rtl">
 
-### ۵. PersonInfo — استعلام مشخصات هویتی
+**نکته:** برای شخص حقوقی، شناسه ملی را در `nationalCode` و `true` را در `isCompany` بدهید.
 
-`POST https://s.api.ir/api/sw1/PersonInfo` · پیاده‌سازی: [person-info.ts](src/services/person-info.ts)
+### استعلام مشخصات هویتی — PersonInfo
 
-**کاربرد:** مشخصات هویتی و زنده بودن فرد با کد ملی و تاریخ تولد.
+استعلام مشخصات هویتی و زنده بودن فرد با کد ملی و تاریخ تولد.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `birthDate` | `string` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `birthDate` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+
+</div>
 
 ```ts
 import { personInfo } from "./src/index.js";
@@ -387,13 +426,17 @@ import { personInfo } from "./src/index.js";
 const result = await personInfo("0010007700", "1371/1/1");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.firstName, result.data?.lastName);
 }
 ```
 
-**نمونه‌ی `data`** (`PersonInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -406,20 +449,20 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** طبق OpenAPI این سرویس به سطح مجوز trust level نیاز دارد.
+<div dir="rtl">
 
-### ۶. PersonData — استعلام مشخصات هویتی 2
+**نکته:** استفاده از این سرویس به سطح مجوز trust level نیاز دارد.
 
-`POST https://s.api.ir/api/sw1/PersonData` · پیاده‌سازی: [person-data.ts](src/services/person-data.ts)
+### استعلام مشخصات هویتی 2 — PersonData
 
-**کاربرد:** مشخصات هویتی به‌همراه عکس کارت ملی از ثبت احوال.
+استعلام مشخصات هویتی و زنده بودن به‌همراه عکس کارت ملی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `birthDate` | `string` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `birthDate` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
 
-**مهلت پیش‌فرض این سرویس:** ۶۰ ثانیه — خروجی شامل تصویر Base64 کارت ملی است.
+</div>
 
 ```ts
 import { personData } from "./src/index.js";
@@ -427,13 +470,17 @@ import { personData } from "./src/index.js";
 const result = await personData("0010007700", "1371/1/1");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.firstName, result.data?.lastName);
 }
 ```
 
-**نمونه‌ی `data`** (`PersonDataRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -447,19 +494,21 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** طبق OpenAPI ارائه‌ی این سرویس به سازمان‌ها و شرکت‌ها با ارائه‌ی مجوزهای لازم مقدور است. مقدار `gender`: آقا=1 خانم=2.
+<div dir="rtl">
 
-### ۷. CardMatch — تطبیق کد ملی با کارت بانکی
+**نکته:** این سرویس با مجوز به سازمان‌ها و شرکت‌ها ارائه می‌شود. فیلد `imageBase64` فقط در صورت وجود تصویر مقدار دارد.
 
-`POST https://s.api.ir/api/sw1/CardMatch` · پیاده‌سازی: [card-match.ts](src/services/card-match.ts)
+### تطبیق کد ملی با کارت بانکی — CardMatch
 
-**کاربرد:** تطبیق کد ملی با شماره کارت بانکی.
+اطمینان از تعلق کارت بانکی به کد ملی مشتری.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `birthDate` | `string` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
-| `cardNumber` | `string` | بله | شماره کارت بانکی | `"6037990000000000"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `birthDate` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+| `cardNumber` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
+
+</div>
 
 ```ts
 import { cardMatch } from "./src/index.js";
@@ -467,28 +516,36 @@ import { cardMatch } from "./src/index.js";
 const result = await cardMatch("0010007700", "1371/1/1", "6037990000000000");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تطابق دارد" : "تطابق ندارد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### ۸. CardMobileMatch — تطبیق کارت بانکی با موبایل
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/CardMobileMatch` · پیاده‌سازی: [card-mobile-match.ts](src/services/card-mobile-match.ts)
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**کاربرد:** تطبیق شماره موبایل با کارت بانکی.
+### تطبیق کارت بانکی با موبایل — CardMobileMatch
+
+اطمینان از تعلق کارت بانکی به شماره موبایل مشتری.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `mobile` | `string` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
-| `cardNumber` | `string` | بله | شماره کارت بانکی | `"6037990000000000"` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `cardNumber` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
+
+</div>
 
 ```ts
 import { cardMobileMatch } from "./src/index.js";
@@ -496,29 +553,37 @@ import { cardMobileMatch } from "./src/index.js";
 const result = await cardMobileMatch("09120000000", "6037990000000000");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تطابق دارد" : "تطابق ندارد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### ۹. IbanMatch — تطبیق کد ملی با شبا
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/IbanMatch` · پیاده‌سازی: [iban-match.ts](src/services/iban-match.ts)
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**کاربرد:** تطبیق کد ملی با شماره شبا.
+### تطبیق کد ملی با شبا — IbanMatch
+
+اطمینان از تعلق شماره شبا به کد ملی مشتری.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `birthDate` | `string` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
-| `iban` | `string` | بله | شماره شبا 26 رقمی به فرمت IR000000000000000000000000 | `"IR820540102680020817909002"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `birthDate` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+| `iban` | رشته | بله | شماره شبا ۲۶ نویسه‌ای با پیشوند IR | `IR820540102680020817909002` |
+
+</div>
 
 ```ts
 import { ibanMatch } from "./src/index.js";
@@ -526,28 +591,34 @@ import { ibanMatch } from "./src/index.js";
 const result = await ibanMatch("0010007700", "1371/1/1", "IR820540102680020817909002");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تطابق دارد" : "تطابق ندارد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### ۱۰. IbanMatchPro — تطبیق کد ملی با شبا پرو (سیاح)
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/IbanMatchPro` · پیاده‌سازی: [iban-match-pro.ts](src/services/iban-match-pro.ts)
+### تطبیق کد ملی با شبا پرو (سیاح) — IbanMatchPro
 
-**کاربرد:** تطبیق کد ملی با شبا بدون تاریخ تولد.
+تطبیق شبا با کد ملی بدون تاریخ تولد (سیاح).
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `iban` | `string` | بله | شماره شبا 26 رقمی به فرمت IR000000000000000000000000 | `"IR820540102680020817909002"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `iban` | رشته | بله | شماره شبا ۲۶ نویسه‌ای با پیشوند IR | `IR820540102680020817909002` |
+
+</div>
 
 ```ts
 import { ibanMatchPro } from "./src/index.js";
@@ -555,63 +626,71 @@ import { ibanMatchPro } from "./src/index.js";
 const result = await ibanMatchPro("0010007700", "IR820540102680020817909002");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تطابق دارد" : "تطابق ندارد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-> **نکته:** برخلاف `ibanMatch`، این سرویس تاریخ تولد نمی‌گیرد.
+<div dir="rtl">
 
-### ۱۱. Call — وب سرویس تماس تلفنی
+### وب سرویس تماس تلفنی — Call
 
-`POST https://s.api.ir/api/sw1/Call` · پیاده‌سازی: [call.ts](src/services/call.ts)
-
-**کاربرد:** تماس تلفنی با فایل صوتی به شماره‌های ثابت و همراه.
+برقراری تماس تلفنی و پخش پیام صوتی برای فهرستی از شماره‌ها.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `voiceID` | `string` | بله | شناسه فایل صوتی | `"397FB7F7-38A5-4748-A72B-352FF36B0D71"` |
-| `numbers` | `string[]` | بله | لیستی از شماره موبایل ها یا تلفن های ثابت | `["09120000000","02112345678"]` |
+| `voiceID` | رشته | بله | شناسه فایل صوتی | `397FB7F7-38A5-4748-A72B-352FF36B0D71` |
+| `numbers` | فهرست رشته‌ها | بله | فهرست شماره‌های موبایل یا تلفن ثابت | <code dir="ltr">["09120000000", "02112345678"]</code> |
 
-**مهلت پیش‌فرض این سرویس:** ۶۰ ثانیه — ارسال گروهی به لیست شماره‌ها.
+</div>
 
 ```ts
 import { call } from "./src/index.js";
 
-const result = await call("397FB7F7-38A5-4748-A72B-352FF36B0D71", ["09120000000","02112345678"]);
+const result = await call("397FB7F7-38A5-4748-A72B-352FF36B0D71", ["09120000000", "02112345678"]);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تماس ثبت شد" : "تماس ثبت نشد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-> **نکته:** طبق OpenAPI تماس تلفنی بلک‌لیست ندارد و به تمامی شماره‌های ثابت و همراه قابل ارسال است.
+<div dir="rtl">
 
-### ۱۲. CallOTP — وب سرویس OTP تلفنی
+**نکته:** این سرویس تماس واقعی برقرار می‌کند.
 
-`POST https://s.api.ir/api/sw1/CallOTP` · پیاده‌سازی: [call-otp.ts](src/services/call-otp.ts)
+### وب سرویس OTP تلفنی — CallOTP
 
-**کاربرد:** اعلام کد یک‌بارمصرف از طریق تماس تلفنی.
+اعلام کد یک‌بارمصرف از طریق تماس تلفنی، پشتیبان پیامک.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | `string` | بله | کد یکبار مصرف یا OTP | `"12345"` |
-| `number` | `string` | بله | شماره موبایل 09121112222 یا تلفن ثابت به فرمت 02122228888 | `"09121112222"` |
+| `code` | رشته | بله | کد یک‌بارمصرف | `12345` |
+| `number` | رشته | بله | شماره موبایل یا تلفن ثابت | `09121112222` |
+
+</div>
 
 ```ts
 import { callOtp } from "./src/index.js";
@@ -619,30 +698,36 @@ import { callOtp } from "./src/index.js";
 const result = await callOtp("12345", "09121112222");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تماس ثبت شد" : "تماس ثبت نشد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-> **نکته:** طبق OpenAPI این سرویس به‌عنوان پشتیبان ارسال کدهای پیامکی پیشنهاد شده است.
+<div dir="rtl">
 
-### ۱۳. CallOTPalt — وب سرویس OTP تلفنی alt
+**نکته:** این سرویس تماس واقعی برقرار می‌کند. قالب شماره: موبایل `09121112222` یا تلفن ثابت `02122228888`.
 
-`POST https://s.api.ir/api/sw1/CallOTPalt` · پیاده‌سازی: [call-otp-alt.ts](src/services/call-otp-alt.ts)
+### وب سرویس OTP تلفنی alt — CallOTPalt
 
-**کاربرد:** OTP تلفنی با شبکه مجزا به‌عنوان پشتیبان CallOTP.
+اعلام کد یک‌بارمصرف با تماس تلفنی روی شبکه‌ی مجزا، پشتیبان CallOTP.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | `string` | بله | کد یکبار مصرف یا OTP | `"1234"` |
-| `number` | `string` | بله | شماره موبایل 09121112222 یا تلفن ثابت به فرمت 02122228888 | `"09121112222"` |
+| `code` | رشته | بله | کد یک‌بارمصرف | `1234` |
+| `number` | رشته | بله | شماره موبایل یا تلفن ثابت | `09121112222` |
+
+</div>
 
 ```ts
 import { callOtpAlt } from "./src/index.js";
@@ -650,31 +735,37 @@ import { callOtpAlt } from "./src/index.js";
 const result = await callOtpAlt("1234", "09121112222");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "تماس ثبت شد" : "تماس ثبت نشد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-> **نکته:** طبق OpenAPI این سرویس با شبکه‌ی مجزا، گزینه‌ی پشتیبان `callOtp` است.
+<div dir="rtl">
 
-### ۱۴. SmsOTP — وب سرویس OTP پیامکی
+**نکته:** این سرویس تماس واقعی برقرار می‌کند. شبکه‌ی آن از `CallOTP` مجزا است.
 
-`POST https://s.api.ir/api/sw1/SmsOTP` · پیاده‌سازی: [sms-otp.ts](src/services/sms-otp.ts)
+### وب سرویس OTP پیامکی — SmsOTP
 
-**کاربرد:** ارسال کد یک‌بارمصرف پیامکی با خط ۸ رقمی به تمامی شماره‌ها.
+ارسال کد یا رمز یک‌بارمصرف پیامکی به تمامی شماره‌ها.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | `string` | بله | کد یا OTP | `"123456"` |
-| `mobile` | `string` | بله | موبایل به فرمت 09121112222 | `"09120000000"` |
-| `template` | `number` | خیر (پیش‌فرض `1`) | کد=0 کد ورود=1 کد تایید=2 رمز=3 رمز ورود=4 و برای افزودن نام به انتها پیامک به پشتیبانی پیام دهید | `1` |
+| `code` | رشته | بله | کد یا رمز | `123456` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `template` | عدد صحیح | خیر | قالب پیامک؛ مقدارها در نکته آمده است | `1` |
+
+</div>
 
 ```ts
 import { smsOtp } from "./src/index.js";
@@ -682,117 +773,99 @@ import { smsOtp } from "./src/index.js";
 const result = await smsOtp("123456", "09120000000");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "ارسال شد" : "ارسال نشد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-> **نکته:** مقدار `template`: کد=0، کد ورود=1، کد تایید=2، رمز=3، رمز ورود=4. برای افزودن نام به انتهای پیامک به پشتیبانی پیام دهید.
+<div dir="rtl">
 
-### ۱۵. SendSms — ارسال پیامک خدماتی
+**نکته:** این سرویس پیامک واقعی ارسال می‌کند. مقدارهای `template`: کد = ۰، کد ورود = ۱، کد تایید = ۲، رمز = ۳ و رمز ورود = ۴. برای افزودن خودکار نام کسب‌وکار به پایان پیامک، احراز سطح ۱ را با اینماد انجام دهید یا تیکت پشتیبانی ثبت کنید.
 
-`POST https://s.api.ir/api/sw1/SendSms` · پیاده‌سازی: [send-sms.ts](src/services/send-sms.ts)
+### ارسال پیامک خدماتی — SendSms
 
-**کاربرد:** ارسال پیامک خدماتی با خط اختصاصی به لیست شماره‌ها.
+ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `message` | `string` | بله | متن پیامک | `"کاربر گرامی بسته شما با شماره 1828772 به پست ارسال شد"` |
-| `mobiles` | `string[]` | بله | موبابل ها به صورت لیست | `["09120001111","09120002222"]` |
+| `message` | رشته | بله | متن پیامک | `بسته شما ارسال شد` |
+| `mobiles` | فهرست رشته‌ها | بله | فهرست شماره‌های موبایل | <code dir="ltr">["09120001111", "09120002222"]</code> |
 
-**مهلت پیش‌فرض این سرویس:** ۶۰ ثانیه — ارسال گروهی به لیست شماره‌ها.
+</div>
 
 ```ts
 import { sendSms } from "./src/index.js";
 
-const result = await sendSms("کاربر گرامی بسته شما با شماره 1828772 به پست ارسال شد", ["09120001111","09120002222"]);
+const result = await sendSms("بسته شما ارسال شد", ["09120001111", "09120002222"]);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
   console.log(result.data);
 }
 ```
 
-**نمونه‌ی `data`** (`number`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
-0
+1
 ```
 
-### ۱۶. VideoVerifySpeechText — دریافت متن تصادفی ورودی احراز ویدئویی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/VideoVerifySpeechText` · پیاده‌سازی: [video-verify-speech-text.ts](src/services/video-verify-speech-text.ts)
+**نکته:** این سرویس پیامک واقعی ارسال می‌کند. متن فارسی بدون تغییر ارسال می‌شود.
 
-**کاربرد:** تولید متن تصادفی برای خواندن در احراز ویدئویی.
+### احراز ویدئویی بایومتریک — VideoVerify
 
-این سرویس ورودی ندارد و بدنه‌ی `{}` ارسال می‌شود.
-
-```ts
-import { videoVerifySpeechText } from "./src/index.js";
-
-const result = await videoVerifySpeechText();
-
-if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
-} else {
-  console.log(result.data);
-}
-```
-
-**نمونه‌ی `data`** (`string`):
-
-```json
-null
-```
-
-> **نکته:** متن برگشتی را عیناً در فیلد `speechText` سرویس `videoVerify` استفاده کنید.
-
-### ۱۷. VideoVerify — احراز ویدئویی بایومتریک
-
-`POST https://s.api.ir/api/sw1/VideoVerify` · پیاده‌سازی: [video-verify.ts](src/services/video-verify.ts)
-
-**کاربرد:** احراز هویت بایومتریک ویدئویی با زنده‌سنجی و تطبیق گفتار.
+احراز هویت بایومتریک ویدئویی با تطبیق چهره، زنده‌سنجی و گفتار.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `birthDate` | `string` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
-| `serialNumber` | `string` | بله | سریال پشت کارت ملی یا رهیگیری رسید کارت ملی | `"i1R8389398"` |
-| `videoBase64` | `string` | بله | ویدئوی سلفی کاربر به صورت بیس64 و حداکثر 5مگابایت | `"iVBORw0KGgoAAAANSUhEUgAA..."` |
-| `speechText` | `string` | بله | متنی تصادفی که فرد در زمان ضبط می خواند و از متد VideoSpeechText دریافت کنید | `"بهار فصل شگوفه هاست"` |
-| `matchingThreshold` | `number` | خیر (پیش‌فرض `80`) | حد آستانه تطبیق چهره | `80` |
-| `livenessThreshold` | `number` | خیر (پیش‌فرض `80`) | حد آستانه زنده سنجی | `80` |
-| `speechThreshold` | `number` | خیر (پیش‌فرض `50`) | حد آستانه تطبیق گفتار | `50` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `birthDate` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+| `serialNumber` | رشته | بله | سریال پشت کارت ملی یا کد رهگیری رسید آن؛ دست‌کم ۵ نویسه | `i1R8389398` |
+| `videoBase64` | رشته | بله | ویدئوی سلفی با قالب Base64، حداکثر ۵ مگابایت | `Base64` |
+| `speechText` | رشته | بله | متنی که کاربر هنگام ضبط ویدئو می‌خواند؛ دست‌کم ۱۰ نویسه | `بهار فصل شگوفه هاست` |
+| `matchingThreshold` | عدد صحیح | خیر | حد آستانه‌ی تطبیق چهره | `80` |
+| `livenessThreshold` | عدد صحیح | خیر | حد آستانه‌ی زنده‌سنجی | `80` |
+| `speechThreshold` | عدد صحیح | خیر | حد آستانه‌ی تطبیق گفتار | `50` |
 
-**مهلت پیش‌فرض این سرویس:** ۱۲۰ ثانیه — ارسال ویدئوی Base64 تا ۵ مگابایت و پردازش بایومتریک زمان‌بر.
+</div>
 
 ```ts
+import { readFileSync } from "node:fs";
 import { videoVerify } from "./src/index.js";
 
-const result = await videoVerify({
-  nationalCode: "0010007700",
-  birthDate: "1371/1/1",
-  serialNumber: "i1R8389398",
-  videoBase64: "iVBORw0KGgoAAAANSUhEUgAA...",
-  speechText: "بهار فصل شگوفه هاست",
-});
+const videoBase64 = readFileSync("selfie.mp4").toString("base64");
+const result = await videoVerify({ nationalCode: "0010007700", birthDate: "1371/1/1", serialNumber: "i1R8389398", videoBase64, speechText: "بهار فصل شگوفه هاست" });
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.isPassed);
 }
 ```
 
-**نمونه‌ی `data`** (`VideoVerifyRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -806,17 +879,19 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** ویدئوی سلفی به‌صورت Base64 و حداکثر ۵ مگابایت است؛ در Node می‌توانید با `readFileSync("selfie.mp4").toString("base64")` آن را بسازید. `serialNumber` حداقل ۵ و `speechText` حداقل ۱۰ کاراکتر است.
+<div dir="rtl">
 
-### ۱۸. Enamad — استعلام دارنده اینماد
+**نکته:** سه حد آستانه اختیاری‌اند و بدون مقدار ارسال نمی‌شوند.
 
-`POST https://s.api.ir/api/sw1/Enamad` · پیاده‌سازی: [enamad.ts](src/services/enamad.ts)
+### استعلام دارنده اینماد — Enamad
 
-**کاربرد:** وضعیت نماد اعتماد الکترونیکی یک وب‌سایت.
+استعلام وضعیت نماد اعتماد الکترونیکی یک وب‌سایت.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `domain` | `string` | بله | نام دامنه | `"mci.ir"` |
+| `domain` | رشته | بله | نام دامنه | `mci.ir` |
+
+</div>
 
 ```ts
 import { enamad } from "./src/index.js";
@@ -824,35 +899,83 @@ import { enamad } from "./src/index.js";
 const result = await enamad("mci.ir");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.title, result.data?.expDate);
 }
 ```
 
-**نمونه‌ی `data`** (`EnamadModel`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "domain": null,
-  "title": null,
-  "province": null,
-  "city": null,
-  "star": null,
-  "addDate": null,
-  "expDate": null
+  "domain": "...",
+  "title": "...",
+  "province": "...",
+  "city": "...",
+  "star": 0,
+  "addDate": "...",
+  "expDate": "..."
 }
 ```
 
-### ۱۹. IsHoliday — استعلام تعطیلی امروز
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/IsHoliday` · پیاده‌سازی: [is-holiday.ts](src/services/is-holiday.ts)
+**نکته:** نام دامنه را بدون <code dir="ltr">http://</code> و `www` بنویسید.
 
-**کاربرد:** تعیین تعطیل بودن امروز.
+### استعلام معافیت تحصیلی — EducationalExemption
+
+استعلام وضعیت معافیت تحصیلی و تاریخ شروع و پایان آن.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `weekend` | `boolean` | خیر (پیش‌فرض `true`) | تعطیلات آخر هفته هم لحاظ شود؟ | `true` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+
+</div>
+
+```ts
+import { educationalExemption } from "./src/index.js";
+
+const result = await educationalExemption("0010007700");
+
+if (!result.success) {
+  console.log(result.message);
+} else {
+  console.log(result.data?.requestStatusDescription, result.data?.exemptionEndDate);
+}
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "requestStatusCode": "1",
+  "requestStatusDescription": "دارای معافیت تحصیلی",
+  "educationStartDate": "1400/07/01",
+  "exemptionEndDate": "1404/06/31",
+  "graduationEndDate": "1404/04/31"
+}
+```
+
+<div dir="rtl">
+
+### استعلام تعطیلی امروز — IsHoliday
+
+تعیین تعطیل بودن امروز برای اجرا یا توقف سرویس‌ها.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `weekend` | بولی | خیر | تعطیلات آخر هفته هم در نظر گرفته شود | `true` |
+
+</div>
 
 ```ts
 import { isHoliday } from "./src/index.js";
@@ -860,27 +983,128 @@ import { isHoliday } from "./src/index.js";
 const result = await isHoliday();
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "امروز تعطیل است" : "امروز تعطیل نیست");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-> **نکته:** با `weekend = false` تعطیلات آخر هفته لحاظ نمی‌شود.
+<div dir="rtl">
 
-### ۲۰. Wallpaper — وب سرویس بگراند پویا برنامه
+### سرویس رمز OTP دریافت مشخصات و مدل خودرو — VehicleInfoOtp
 
-`POST https://s.api.ir/api/sw1/Wallpaper` · پیاده‌سازی: [wallpaper.ts](src/services/wallpaper.ts)
+ارسال کد یک‌بارمصرف به مالک خودرو، پیش‌نیاز `VehicleInfo`.
 
-**کاربرد:** تصویر بک‌گراند روزانه از سراسر جهان.
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `nationalCode` | رشته | بله | کد ملی مالک خودرو | `0012345678` |
+| `cardNumber` | رشته | بله | شماره بارکد پشت کارت خودرو | `123456789` |
+| `documentNumber` | رشته | بله | شماره سند خودرو | `متن خالی` |
 
-این سرویس ورودی ندارد و بدنه‌ی `{}` ارسال می‌شود.
+</div>
+
+```ts
+import { vehicleInfoOtp } from "./src/index.js";
+
+const result = await vehicleInfoOtp("0012345678", "123456789", "");
+
+if (!result.success) {
+  console.log(result.message);
+} else {
+  console.log("کد برای مالک خودرو ارسال شد");
+}
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{}
+```
+
+<div dir="rtl">
+
+**نکته:** کد یک‌بارمصرف واقعی برای مالک خودرو ارسال می‌شود. یکی از دو مقدار شماره کارت یا شماره سند کافی است؛ برای دیگری متن خالی بفرستید. سپس کد را در `VehicleInfo` به کار ببرید.
+
+### احراز مالکیت و مشخصات و مدل خودرو — VehicleInfo
+
+استعلام مدل، سیستم، کاربری و رنگ خودرو با کد یک‌بارمصرف مالک.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `otpCode` | رشته | بله | کد یک‌بارمصرفی که `VehicleInfoOtp` برای مالک فرستاده است | `12345` |
+
+</div>
+
+```ts
+import { vehicleInfo } from "./src/index.js";
+
+const result = await vehicleInfo("0010007700", "12345");
+
+if (!result.success) {
+  console.log(result.message);
+} else {
+  console.log(result.data?.model);
+}
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "model": "1400",
+  "tip": {
+    "code": "101",
+    "description": "TU5"
+  },
+  "system": {
+    "code": "12",
+    "description": "پژو"
+  },
+  "usage": {
+    "code": "1",
+    "description": "شخصی"
+  },
+  "subUsage": {
+    "code": "1",
+    "description": "سواری"
+  },
+  "color": {
+    "code": "1",
+    "description": "سفید"
+  }
+}
+```
+
+<div dir="rtl">
+
+**نکته:** ابتدا `VehicleInfoOtp` را فراخوانی کنید تا کد برای مالک خودرو ارسال شود.
+
+### وب سرویس بگراند پویا برنامه — Wallpaper
+
+دریافت روزانه‌ی تصویر پس‌زمینه‌ی جدید برای نرم‌افزار یا سایت.
+
+این سرویس ورودی ندارد.
+
+</div>
 
 ```ts
 import { wallpaper } from "./src/index.js";
@@ -888,27 +1112,33 @@ import { wallpaper } from "./src/index.js";
 const result = await wallpaper();
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
   console.log(result.data);
 }
 ```
 
-**نمونه‌ی `data`** (`string`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
-null
+"..."
 ```
 
-### ۲۱. IPLocation — وب سرویس تشخیص موقعیت IP
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/IPLocation` · پیاده‌سازی: [ip-location.ts](src/services/ip-location.ts)
+### وب سرویس تشخیص موقعیت IP — IPLocation
 
-**کاربرد:** موقعیت جغرافیایی یک IP.
+دریافت موقعیت جغرافیایی یک IP.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `ip` | `string` | بله | آی پی ورژن 4 | `"5.212.154.19"` |
+| `ip` | رشته | بله | نشانی IP نسخه‌ی ۴ | `5.212.154.19` |
+
+</div>
 
 ```ts
 import { ipLocation } from "./src/index.js";
@@ -916,13 +1146,17 @@ import { ipLocation } from "./src/index.js";
 const result = await ipLocation("5.212.154.19");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.country, result.data?.city);
 }
 ```
 
-**نمونه‌ی `data`** (`IPLocationRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -943,15 +1177,17 @@ if (!result.success) {
 }
 ```
 
-### ۲۲. CheckEmail — اعتبار سنجی ایمیل
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/CheckEmail` · پیاده‌سازی: [check-email.ts](src/services/check-email.ts)
+### اعتبار سنجی ایمیل — CheckEmail
 
-**کاربرد:** صحت آدرس و فعال بودن ایمیل.
+استعلام صحت آدرس و فعال بودن یک ایمیل.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `email` | `string` | بله | ایمیل | `"info@api.ir"` |
+| `email` | رشته | بله | نشانی ایمیل | `info@api.ir` |
+
+</div>
 
 ```ts
 import { checkEmail } from "./src/index.js";
@@ -959,27 +1195,33 @@ import { checkEmail } from "./src/index.js";
 const result = await checkEmail("info@api.ir");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "ایمیل معتبر است" : "ایمیل معتبر نیست");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### ۲۳. IPIsIran — وب سرویس تشخیص IP ایرانی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/IPIsIran` · پیاده‌سازی: [ip-is-iran.ts](src/services/ip-is-iran.ts)
+### وب سرویس تشخیص IP ایرانی — IPIsIran
 
-**کاربرد:** ایرانی بودن IP کاربر.
+تشخیص ایرانی بودن IP کاربر.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `ip` | `string` | بله | آی پی ورژن 4 | `"192.168.1.1"` |
+| `ip` | رشته | بله | نشانی IP نسخه‌ی ۴ | `192.168.1.1` |
+
+</div>
 
 ```ts
 import { ipIsIran } from "./src/index.js";
@@ -987,25 +1229,31 @@ import { ipIsIran } from "./src/index.js";
 const result = await ipIsIran("192.168.1.1");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "آی‌پی ایرانی است" : "آی‌پی ایرانی نیست");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### ۲۴. MyIP — وب سرویس دریافت IP برنامه (کلاینت)
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/MyIP` · پیاده‌سازی: [my-ip.ts](src/services/my-ip.ts)
+### وب سرویس دریافت IP برنامه (کلاینت) — MyIP
 
-**کاربرد:** دریافت IP برنامه (کلاینت).
+دریافت IP برنامه برای بررسی اتصال و تنظیم محدودیت IP کلیدها.
 
-این سرویس ورودی ندارد و بدنه‌ی `{}` ارسال می‌شود.
+این سرویس ورودی ندارد.
+
+</div>
 
 ```ts
 import { myIp } from "./src/index.js";
@@ -1013,28 +1261,36 @@ import { myIp } from "./src/index.js";
 const result = await myIp();
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
   console.log(result.data);
 }
 ```
 
-**نمونه‌ی `data`** (`string`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
-null
+"5.212.154.19"
 ```
 
-### ۲۵. BankAccountInfo — استعلام شبا با شماره حساب
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/BankAccountInfo` · پیاده‌سازی: [bank-account-info.ts](src/services/bank-account-info.ts)
+**نکته:** از این مقدار برای تنظیم «محدودیت IP» کلید در پنل استفاده کنید.
 
-**کاربرد:** دریافت شبا از شماره حساب بانکی.
+### استعلام شبا با شماره حساب — BankAccountInfo
+
+استعلام شماره شبای متعلق به یک شماره حساب بانکی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `accountNumber` | `string` | بله | شماره حساب بانکی | `"3022.100.18878774.1"` |
-| `bankCode` | `string` | خیر | مرکزی=010 صنعت‌ومعدن=011 ملت=012 رفاه=013 مسکن=014 سپه=015 کشاورزی=016 ملی=017 تجارت=018 صادرات=019 توسعه‌صادرات=020 پست‌بانک=021 توسعه‌تعاون=022 کارآفرین=053 پارسیان=054 اقتصادنوین=055 سامان=056 پاسارگاد=057 سرمایه=058 سینا=059 مهرایران=060 شهر=061 آینده=062 گردشگری=064 دی=066 ایران‌زمین=069 رسالت=070 ملل=075 خاورمیانه=080 | `"012"` |
+| `accountNumber` | رشته | بله | شماره حساب بانکی | `3022.100.18878774.1` |
+| `bankCode` | رشته | خیر | کد سه‌رقمی بانک؛ فهرست کدها در نکته آمده است | `012` |
+
+</div>
 
 ```ts
 import { bankAccountInfo } from "./src/index.js";
@@ -1042,36 +1298,41 @@ import { bankAccountInfo } from "./src/index.js";
 const result = await bankAccountInfo("3022.100.18878774.1");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.iban);
 }
 ```
 
-**نمونه‌ی `data`** (`BankAccountInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "iban": "IR820540102680020817909002",
   "active": true,
   "owners": [
-    "مالک ۱",
-    "مالک ۲"
+    "..."
   ]
 }
 ```
 
-> **نکته:** کد بانک اختیاری است: مرکزی=010 صنعت‌ومعدن=011 ملت=012 رفاه=013 مسکن=014 سپه=015 کشاورزی=016 ملی=017 تجارت=018 صادرات=019 توسعه‌صادرات=020 پست‌بانک=021 توسعه‌تعاون=022 کارآفرین=053 پارسیان=054 اقتصادنوین=055 سامان=056 (فهرست کامل در OpenAPI).
+<div dir="rtl">
 
-### ۲۶. BankCardInfo — استعلام مشخصات کارت بانکی
+**نکته:** کد بانک‌ها: مرکزی 010، صنعت و معدن 011، ملت 012، رفاه 013، مسکن 014، سپه 015، کشاورزی 016، ملی 017، تجارت 018، صادرات 019، توسعه صادرات 020، پست بانک 021، توسعه تعاون 022، کارآفرین 053، پارسیان 054، اقتصاد نوین 055، سامان 056، پاسارگاد 057، سرمایه 058، سینا 059، مهر ایران 060، شهر 061، آینده 062، گردشگری 064، دی 066، ایران زمین 069، رسالت 070، ملل 075 و خاورمیانه 080.
 
-`POST https://s.api.ir/api/sw1/BankCardInfo` · پیاده‌سازی: [bank-card-info.ts](src/services/bank-card-info.ts)
+### استعلام مشخصات کارت بانکی — BankCardInfo
 
-**کاربرد:** نام دارنده، شبا و شماره حساب از شماره کارت.
+استعلام نام دارنده، شماره شبا و شماره حساب از شماره کارت.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `cardNumber` | `string` | بله | شماره کارت | `"6037990000000000"` |
+| `cardNumber` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
+
+</div>
 
 ```ts
 import { bankCardInfo } from "./src/index.js";
@@ -1079,13 +1340,17 @@ import { bankCardInfo } from "./src/index.js";
 const result = await bankCardInfo("6037990000000000");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.name, result.data?.iban);
 }
 ```
 
-**نمونه‌ی `data`** (`BankCardInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1095,15 +1360,19 @@ if (!result.success) {
 }
 ```
 
-### ۲۷. CardInfo — استعلام نام مالک کارت بانکی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/CardInfo` · پیاده‌سازی: [card-info.ts](src/services/card-info.ts)
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**کاربرد:** نام صاحب کارت بانکی.
+### استعلام نام مالک کارت بانکی — CardInfo
+
+استعلام نام صاحب یک کارت بانکی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `cardNumber` | `string` | بله | شماره کارت بانکی | `"6037990000000000"` |
+| `cardNumber` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
+
+</div>
 
 ```ts
 import { cardInfo } from "./src/index.js";
@@ -1111,13 +1380,17 @@ import { cardInfo } from "./src/index.js";
 const result = await cardInfo("6037990000000000");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.name);
 }
 ```
 
-**نمونه‌ی `data`** (`CardInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1125,15 +1398,19 @@ if (!result.success) {
 }
 ```
 
-### ۲۸. CardToIban — سرویس تبدیل کارت به شبا
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/CardToIban` · پیاده‌سازی: [card-to-iban.ts](src/services/card-to-iban.ts)
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**کاربرد:** مشخصات شبای یک کارت بانکی.
+### سرویس تبدیل کارت به شبا — CardToIban
+
+دریافت مشخصات شبای یک کارت بانکی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `cardNumber` | `string` | بله | شماره کارت بانکی | `"6037990000000000"` |
+| `cardNumber` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
+
+</div>
 
 ```ts
 import { cardToIban } from "./src/index.js";
@@ -1141,13 +1418,17 @@ import { cardToIban } from "./src/index.js";
 const result = await cardToIban("6037990000000000");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.iban, result.data?.bankName);
 }
 ```
 
-**نمونه‌ی `data`** (`CardToIbanRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1157,15 +1438,19 @@ if (!result.success) {
 }
 ```
 
-### ۲۹. IbanInfo — استعلام نام دارنده شبا
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/IbanInfo` · پیاده‌سازی: [iban-info.ts](src/services/iban-info.ts)
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**کاربرد:** نام شخص، نام بانک و وضعیت فعال بودن شبا.
+### استعلام نام دارنده شبا — IbanInfo
+
+استعلام نام شخص، نام بانک و فعال بودن شبا.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `iban` | `string` | بله | شماره شبا 26 رقمی به فرمت IR000000000000000000000000 | `"IR820540102680020817909002"` |
+| `iban` | رشته | بله | شماره شبا ۲۶ نویسه‌ای با پیشوند IR | `IR820540102680020817909002` |
+
+</div>
 
 ```ts
 import { ibanInfo } from "./src/index.js";
@@ -1173,13 +1458,17 @@ import { ibanInfo } from "./src/index.js";
 const result = await ibanInfo("IR820540102680020817909002");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.name, result.data?.bankName);
 }
 ```
 
-**نمونه‌ی `data`** (`IbanInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1189,15 +1478,17 @@ if (!result.success) {
 }
 ```
 
-### ۳۰. CompanyInfo — استعلام شخص حقوقی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/CompanyInfo` · پیاده‌سازی: [company-info.ts](src/services/company-info.ts)
+### استعلام شخص حقوقی — CompanyInfo
 
-**کاربرد:** اطلاعات ثبتی شخص حقوقی با شناسه ملی.
+استعلام اطلاعات ثبتی شخص حقوقی با شناسه ملی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalID` | `string` | بله | شناسه ملی شرکت | `"14007650912"` |
+| `nationalID` | رشته | بله | شناسه ملی شرکت | `14007650912` |
+
+</div>
 
 ```ts
 import { companyInfo } from "./src/index.js";
@@ -1205,17 +1496,21 @@ import { companyInfo } from "./src/index.js";
 const result = await companyInfo("14007650912");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.name, result.data?.registerDate);
 }
 ```
 
-**نمونه‌ی `data`** (`CompanyInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "companyType": "شركت سهامي خاص",
+  "companyType": "شرکت سهامی خاص",
   "name": "شرکت نمونه",
   "nationalID": 14000567890,
   "registerNumber": 12345,
@@ -1225,19 +1520,21 @@ if (!result.success) {
   "postalCode": "1234567890",
   "province": "تهران",
   "city": "تهران",
-  "endDate": null
+  "endDate": "..."
 }
 ```
 
-### ۳۱. CompanyMembers — استعلام اعضای هیئت مدیره
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/CompanyMembers` · پیاده‌سازی: [company-members.ts](src/services/company-members.ts)
+### استعلام اعضای هیئت مدیره — CompanyMembers
 
-**کاربرد:** اعضای هیئت مدیره و سهامداران شرکت.
+فهرست اعضای هیئت مدیره و سهامداران شرکت با سمت‌ها.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalID` | `string` | بله | شناسه ملی شرکت | `"14007650912"` |
+| `nationalID` | رشته | بله | شناسه ملی شرکت | `14007650912` |
+
+</div>
 
 ```ts
 import { companyMembers } from "./src/index.js";
@@ -1245,13 +1542,17 @@ import { companyMembers } from "./src/index.js";
 const result = await companyMembers("14007650912");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  for (const item of result.data?.boardMembers ?? []) console.log(item.roleName);
 }
 ```
 
-**نمونه‌ی `data`** (`CompanyMembersRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1275,17 +1576,17 @@ if (!result.success) {
 }
 ```
 
-### ۳۲. CompanyNewspapers — استعلام اگهی های روزنامه رسمی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/CompanyNewspapers` · پیاده‌سازی: [company-newspapers.ts](src/services/company-newspapers.ts)
+### استعلام اگهی های روزنامه رسمی — CompanyNewspapers
 
-**کاربرد:** آگهی‌های روزنامه رسمی و محلی شرکت.
+استعلام آگهی‌های منتشرشده‌ی شرکت در روزنامه‌های رسمی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalID` | `string` | بله | شناسه ملی شرکت | `"14007650912"` |
+| `nationalID` | رشته | بله | شناسه ملی شرکت | `14007650912` |
 
-**مهلت پیش‌فرض این سرویس:** ۶۰ ثانیه — فهرست آگهی‌ها به‌همراه متن کامل روزنامه رسمی.
+</div>
 
 ```ts
 import { companyNewspapers } from "./src/index.js";
@@ -1293,13 +1594,17 @@ import { companyNewspapers } from "./src/index.js";
 const result = await companyNewspapers("14007650912");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  for (const item of result.data ?? []) console.log(item.title);
 }
 ```
 
-**نمونه‌ی `data`** (`CompanyNewspapersRes[]`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 [
@@ -1319,17 +1624,19 @@ if (!result.success) {
 ]
 ```
 
-### ۳۳. CompanySignatories — استعلام صاحبین حق امضا شرکت‌ها
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/CompanySignatories` · پیاده‌سازی: [company-signatories.ts](src/services/company-signatories.ts)
+**نکته:** فهرست ممکن است خالی باشد.
 
-**کاربرد:** صاحبان حق امضای شرکت طبق روزنامه رسمی.
+### استعلام صاحبین حق امضا شرکت‌ها — CompanySignatories
+
+فهرست صاحبان حق امضای شرکت طبق روزنامه رسمی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalID` | `string` | بله | شناسه ملی شرکت | `"14000567890"` |
+| `nationalID` | رشته | بله | شناسه ملی شرکت | `14000567890` |
 
-**مهلت پیش‌فرض این سرویس:** ۶۰ ثانیه — خروجی شامل متن کامل آگهی و فهرست‌های تودرتو.
+</div>
 
 ```ts
 import { companySignatories } from "./src/index.js";
@@ -1337,13 +1644,17 @@ import { companySignatories } from "./src/index.js";
 const result = await companySignatories("14000567890");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.title);
 }
 ```
 
-**نمونه‌ی `data`** (`CompanySignatoriesRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1396,15 +1707,17 @@ if (!result.success) {
 }
 ```
 
-### ۳۴. TaxRecords — استعلام پرونده ها مالیاتی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/TaxRecords` · پیاده‌سازی: [tax-records.ts](src/services/tax-records.ts)
+### استعلام پرونده ها مالیاتی — TaxRecords
 
-**کاربرد:** پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی و حقوقی.
+استعلام پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی و حقوقی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `inquiryCode` | `string` | بله | شماره ملی حقیقی/ شناسه ملی حقوقی/ شماره فراگیر/ شماره رهگیری/ شماره اقتصادی | `"14007650912"` |
+| `inquiryCode` | رشته | بله | شماره ملی، شناسه ملی، شماره فراگیر، شماره رهگیری یا شماره اقتصادی | `14007650912` |
+
+</div>
 
 ```ts
 import { taxRecords } from "./src/index.js";
@@ -1412,13 +1725,17 @@ import { taxRecords } from "./src/index.js";
 const result = await taxRecords("14007650912");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  for (const item of result.data?.records ?? []) console.log(item.name);
 }
 ```
 
-**نمونه‌ی `data`** (`TaxRecordsRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1433,16 +1750,18 @@ if (!result.success) {
 }
 ```
 
-### ۳۵. GeoToAddress — تبدیل لوکیشن به آدرس
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/GeoToAddress` · پیاده‌سازی: [geo-to-address.ts](src/services/geo-to-address.ts)
+### تبدیل لوکیشن به آدرس — GeoToAddress
 
-**کاربرد:** تبدیل مختصات جغرافیایی به استان، شهر و آدرس.
+تبدیل مختصات جغرافیایی به استان، شهر و آدرس.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `latitude` | `number` | بله | طول جغرافیایی | `35.6892` |
-| `longitude` | `number` | بله | عرض جغرافیایی | `51.389` |
+| `latitude` | عدد اعشاری | بله | مختصات Latitude | `35.6892` |
+| `longitude` | عدد اعشاری | بله | مختصات Longitude | `51.389` |
+
+</div>
 
 ```ts
 import { geoToAddress } from "./src/index.js";
@@ -1450,13 +1769,17 @@ import { geoToAddress } from "./src/index.js";
 const result = await geoToAddress(35.6892, 51.389);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.city, result.data?.address);
 }
 ```
 
-**نمونه‌ی `data`** (`GeoToAddressRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1466,17 +1789,17 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** طبق OpenAPI، `latitude` «طول جغرافیایی» و `longitude` «عرض جغرافیایی» توصیف شده‌اند؛ نام فیلدها عیناً حفظ شده است.
+<div dir="rtl">
 
-### ۳۶. PostalCodeInfo — سرویس استعلام کدپستی
+### سرویس استعلام کدپستی — PostalCodeInfo
 
-`POST https://s.api.ir/api/sw1/PostalCodeInfo` · پیاده‌سازی: [postal-code-info.ts](src/services/postal-code-info.ts)
-
-**کاربرد:** آدرس دقیق از کد پستی.
+استعلام آدرس دقیق یک کد پستی از پست.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `postalCode` | `string` | بله | کد پستی | `"1234567890"` |
+| `postalCode` | رشته | بله | کد پستی ۱۰ رقمی | `1234567890` |
+
+</div>
 
 ```ts
 import { postalCodeInfo } from "./src/index.js";
@@ -1484,13 +1807,17 @@ import { postalCodeInfo } from "./src/index.js";
 const result = await postalCodeInfo("1234567890");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.address);
 }
 ```
 
-**نمونه‌ی `data`** (`PostalCodeInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1509,15 +1836,17 @@ if (!result.success) {
 }
 ```
 
-### ۳۷. PostalCodePro — سرویس استعلام کدپستی نسخه Pro
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/PostalCodePro` · پیاده‌سازی: [postal-code-pro.ts](src/services/postal-code-pro.ts)
+### سرویس استعلام کدپستی نسخه Pro — PostalCodePro
 
-**کاربرد:** آدرس دقیق از کد پستی به‌همراه لوکیشن.
+استعلام آدرس دقیق کد پستی به‌همراه موقعیت جغرافیایی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `postalCode` | `string` | بله | کد پستی | `"1234567890"` |
+| `postalCode` | رشته | بله | کد پستی ۱۰ رقمی | `1234567890` |
+
+</div>
 
 ```ts
 import { postalCodePro } from "./src/index.js";
@@ -1525,13 +1854,17 @@ import { postalCodePro } from "./src/index.js";
 const result = await postalCodePro("1234567890");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.address, result.data?.mapUrl);
 }
 ```
 
-**نمونه‌ی `data`** (`PostalCodeProRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1553,15 +1886,17 @@ if (!result.success) {
 }
 ```
 
-### ۳۸. PostalTracking — سرویس رهیگیری بسته پستی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/PostalTracking` · پیاده‌سازی: [postal-tracking.ts](src/services/postal-tracking.ts)
+### سرویس رهیگیری بسته پستی — PostalTracking
 
-**کاربرد:** وضعیت و رویدادهای مرسوله پستی با کد رهگیری.
+پیگیری وضعیت و رویدادهای مرسوله‌ی پستی با کد رهگیری.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `trackingCode` | `string` | بله | کد رهیگیری مرسوله | `"1234567890"` |
+| `trackingCode` | رشته | بله | کد رهگیری مرسوله | `1234567890` |
+
+</div>
 
 ```ts
 import { postalTracking } from "./src/index.js";
@@ -1569,13 +1904,17 @@ import { postalTracking } from "./src/index.js";
 const result = await postalTracking("1234567890");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  for (const item of result.data?.details ?? []) console.log(item.event);
 }
 ```
 
-**نمونه‌ی `data`** (`PostalTrackingRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1601,15 +1940,19 @@ if (!result.success) {
 }
 ```
 
-### ۳۹. PostalCodeLocation — سرویس دریافت لوکیشن با کدپستی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/PostalCodeLocation` · پیاده‌سازی: [postal-code-location.ts](src/services/postal-code-location.ts)
+**نکته:** فیلد `details` فهرست رویدادهای مسیر مرسوله است.
 
-**کاربرد:** مختصات جغرافیایی یک کد پستی.
+### سرویس دریافت لوکیشن با کدپستی — PostalCodeLocation
+
+دریافت موقعیت جغرافیایی یک کد پستی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `postalCode` | `string` | بله | کد پستی | `"1234567890"` |
+| `postalCode` | رشته | بله | کد پستی ۱۰ رقمی | `1234567890` |
+
+</div>
 
 ```ts
 import { postalCodeLocation } from "./src/index.js";
@@ -1617,13 +1960,17 @@ import { postalCodeLocation } from "./src/index.js";
 const result = await postalCodeLocation("1234567890");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.mapUrl);
 }
 ```
 
-**نمونه‌ی `data`** (`PostalCodeLocationRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1633,19 +1980,19 @@ if (!result.success) {
 }
 ```
 
-### ۴۰. ChatGPT — وب سرویس Chat GPT
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/ChatGPT` · پیاده‌سازی: [chat-gpt.ts](src/services/chat-gpt.ts)
+### وب سرویس Chat GPT — ChatGPT
 
-**کاربرد:** دسترسی به GPT نسخه ۴.
+دسترسی به GPT نسخه ۴ برای پردازش متن.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `command` | `string` | بله | دستور پردازش (مقدار نمونه در OpenAPI: GenerateSummary) | `"GenerateSummary"` |
-| `data` | `string` | بله | متن ورودی برای پردازش | `"متن نمونه برای پردازش"` |
-| `temperature` | `number` | خیر (پیش‌فرض `1`) | پارامتر temperature مدل | `1` |
+| `command` | رشته | بله | نام دستور | `GenerateSummary` |
+| `data` | رشته | بله | متن ورودی | `متن نمونه برای پردازش` |
+| `temperature` | عدد اعشاری | خیر | مقدار temperature مدل، عدد اعشاری | `1` |
 
-**مهلت پیش‌فرض این سرویس:** ۱۲۰ ثانیه — پردازش زمان‌بر هوش مصنوعی.
+</div>
 
 ```ts
 import { chatGpt } from "./src/index.js";
@@ -1653,92 +2000,110 @@ import { chatGpt } from "./src/index.js";
 const result = await chatGpt("GenerateSummary", "متن نمونه برای پردازش");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
   console.log(result.data);
 }
 ```
 
-**نمونه‌ی `data`** (`string`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
-null
+"..."
 ```
 
-> **نکته:** OpenAPI فهرستی از دستورهای مجاز `command` ارائه نمی‌دهد؛ مقدار نمونه `"GenerateSummary"` است.
+<div dir="rtl">
 
-### ۴۱. TextToSpeech — تبدیل متن به صوت با هوش مصنوعی بومی
+**نکته:** در `command` نام دستور (مانند `GenerateSummary`) و در `data` متن ورودی را بفرستید.
 
-`POST https://s.api.ir/api/sw1/TextToSpeech` · پیاده‌سازی: [text-to-speech.ts](src/services/text-to-speech.ts)
+### تبدیل متن به صوت با هوش مصنوعی بومی — TextToSpeech
 
-**کاربرد:** تبدیل متن کوتاه به صوت با هوش مصنوعی بومی.
+تبدیل متن کوتاه به صوت با هوش مصنوعی بومی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `text` | `string` | بله | متن پیام | `"برای حضور در هر باشگاه یا تیم ملی شرایط را به طور کامل خواهد سنجید و به‌نوعی باید اوضاع برای همکاری فراهم باشد."` |
-| `ttsEngine` | `number` | بله | موتور هوشمند=1 موتور با هوش مصنوعی بومی=2 هوش مصنوعی خارجی=3 | `1` |
-| `male` | `boolean` | خیر (پیش‌فرض `true`) | صدای گوینده آقا باشد یا خیر؟ | `true` |
+| `text` | رشته | بله | متن کوتاه برای تبدیل به صوت | `سلام، خوش آمدید` |
+| `male` | بولی | بله | صدای گوینده‌ی آقا `true` و خانم `false` | `true` |
+| `ttsEngine` | عدد صحیح | بله | موتور تبدیل؛ مقدارها در نکته آمده است | `1` |
 
-**مهلت پیش‌فرض این سرویس:** ۱۲۰ ثانیه — تولید صوت با هوش مصنوعی.
+</div>
 
 ```ts
 import { textToSpeech } from "./src/index.js";
 
-const result = await textToSpeech("برای حضور در هر باشگاه یا تیم ملی شرایط را به طور کامل خواهد سنجید و به‌نوعی باید اوضاع برای همکاری فراهم باشد.", 1);
+const result = await textToSpeech("سلام، خوش آمدید", true, 1);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
   console.log(result.data);
 }
 ```
 
-**نمونه‌ی `data`** (`string`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
-null
+"..."
 ```
 
-> **نکته:** مقدار `ttsEngine`: موتور هوشمند=1، موتور با هوش مصنوعی بومی=2، هوش مصنوعی خارجی=3. طبق OpenAPI موتور بومی در اینترنت ملی هم کار می‌کند.
+<div dir="rtl">
 
-### ۴۲. Sana — استعلام سامانه ثنا
+**نکته:** مقدارهای `ttsEngine`: موتور هوشمند = ۱، موتور با هوش مصنوعی بومی = ۲ و هوش مصنوعی خارجی = ۳.
 
-`POST https://s.api.ir/api/sw1/Sana` · پیاده‌سازی: [sana.ts](src/services/sana.ts)
+### استعلام سامانه ثنا — Sana
 
-**کاربرد:** داشتن یا نداشتن شماره ثنا.
+استعلام داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `isCompany` | `boolean` | خیر (پیش‌فرض `false`) | حقوقی یا حقیقی | `false` |
+| `nationalCode` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `isCompany` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
+
+</div>
 
 ```ts
 import { sana } from "./src/index.js";
 
-const result = await sana("0010007700");
+const result = await sana("0010007700", false);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data === true ? "✅ تایید شد" : "❌ تایید نشد");
+  console.log(result.data ? "ثبت‌نام ثنا دارد" : "ثبت‌نام ثنا ندارد");
 }
 ```
 
-**نمونه‌ی `data`** (`boolean`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### ۴۳. UnpaidCheque — استعلام تعداد چک برگشتی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/UnpaidCheque` · پیاده‌سازی: [unpaid-cheque.ts](src/services/unpaid-cheque.ts)
+**نکته:** برای شخص حقوقی، `true` را در `isCompany` بدهید.
 
-**کاربرد:** تعداد و مبلغ چک‌های برگشتی.
+### استعلام تعداد چک برگشتی — UnpaidCheque
+
+استعلام تعداد و مبلغ چک‌های برگشتی (سطح ۲).
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+
+</div>
 
 ```ts
 import { unpaidCheque } from "./src/index.js";
@@ -1746,13 +2111,17 @@ import { unpaidCheque } from "./src/index.js";
 const result = await unpaidCheque("0010007700");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.count, result.data?.sumAmount);
 }
 ```
 
-**نمونه‌ی `data`** (`UnpaidChequeRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1762,17 +2131,19 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** طبق OpenAPI این سرویس به کسب‌وکارها در سطح ۲ قابل ارائه است.
+<div dir="rtl">
 
-### ۴۴. UnpaidChequeLite — استعلام تعداد چک برگشتی Lite
+**نکته:** این سرویس به کسب‌وکارهای سطح ۲ ارائه می‌شود.
 
-`POST https://s.api.ir/api/sw1/UnpaidChequeLite` · پیاده‌سازی: [unpaid-cheque-lite.ts](src/services/unpaid-cheque-lite.ts)
+### استعلام تعداد چک برگشتی Lite — UnpaidChequeLite
 
-**کاربرد:** فقط تعداد چک‌های برگشتی.
+استعلام فقط تعداد چک‌های برگشتی فرد.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+
+</div>
 
 ```ts
 import { unpaidChequeLite } from "./src/index.js";
@@ -1780,13 +2151,17 @@ import { unpaidChequeLite } from "./src/index.js";
 const result = await unpaidChequeLite("0010007700");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.count);
 }
 ```
 
-**نمونه‌ی `data`** (`UnpaidChequeLiteRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1794,15 +2169,17 @@ if (!result.success) {
 }
 ```
 
-### ۴۵. UnpaidChequePro — استعلام تعداد چک برگشتی پرو
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/UnpaidChequePro` · پیاده‌سازی: [unpaid-cheque-pro.ts](src/services/unpaid-cheque-pro.ts)
+### استعلام تعداد چک برگشتی پرو — UnpaidChequePro
 
-**کاربرد:** تعداد، مبلغ و لیست چک‌های برگشتی به‌همراه شعبه.
+استعلام تعداد، مبلغ و فهرست چک‌های برگشتی با شعبه.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+
+</div>
 
 ```ts
 import { unpaidChequePro } from "./src/index.js";
@@ -1810,13 +2187,17 @@ import { unpaidChequePro } from "./src/index.js";
 const result = await unpaidChequePro("0010007700");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  for (const item of result.data?.chequeList ?? []) console.log(item.amount);
 }
 ```
 
-**نمونه‌ی `data`** (`UnpaidChequeProRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1844,32 +2225,38 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** طبق OpenAPI این نسخه فقط به شرکت‌ها و سازمان‌ها قابل ارائه است.
+<div dir="rtl">
 
-### ۴۶. ChequeColor — استعلام رنگ چک صیادی
+**نکته:** این سرویس به شرکت‌ها و سازمان‌ها ارائه می‌شود.
 
-`POST https://s.api.ir/api/sw1/ChequeColor` · پیاده‌سازی: [cheque-color.ts](src/services/cheque-color.ts)
+### استعلام رنگ چک صیادی — ChequeColor
 
-**کاربرد:** رنگ چک صیادی صادرکننده.
+استعلام رنگ چک صیادی برای سنجش ریسک معامله.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `isCompany` | `boolean` | خیر (پیش‌فرض `false`) | حقوقی یا حقیقی | `false` |
+| `nationalCode` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `isCompany` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
+
+</div>
 
 ```ts
 import { chequeColor } from "./src/index.js";
 
-const result = await chequeColor("0010007700");
+const result = await chequeColor("0010007700", false);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.chequeColor);
 }
 ```
 
-**نمونه‌ی `data`** (`ChequeColorRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1878,17 +2265,19 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** مقدار `chequeColorCode`: سفید=1 زرد=2 نارنجی=3 قهوه‌ای=4 قرمز=5.
+<div dir="rtl">
 
-### ۴۷. ChequeInfo — استعلام مشخصات چک صیادی
+**نکته:** مقدارهای `chequeColorCode`: سفید = ۱، زرد = ۲، نارنجی = ۳، قهوه‌ای = ۴ و قرمز = ۵.
 
-`POST https://s.api.ir/api/sw1/ChequeInfo` · پیاده‌سازی: [cheque-info.ts](src/services/cheque-info.ts)
+### استعلام مشخصات چک صیادی — ChequeInfo
 
-**کاربرد:** مشخصات کامل چک با شناسه صیادی.
+استعلام مشخصات کامل چک صیادی با شناسه چک.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `chequeID` | `string` | بله | شناسه چک صیاد | `"111110010007700"` |
+| `chequeID` | رشته | بله | شناسه چک صیادی | `111110010007700` |
+
+</div>
 
 ```ts
 import { chequeInfo } from "./src/index.js";
@@ -1896,13 +2285,17 @@ import { chequeInfo } from "./src/index.js";
 const result = await chequeInfo("111110010007700");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.name, result.data?.iban);
 }
 ```
 
-**نمونه‌ی `data`** (`ChequeInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1917,17 +2310,19 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** مقدار `chequeType`: BANS عادی، CHD الکترونیک، CHS موردی، CHT بانکی.
+<div dir="rtl">
 
-### ۴۸. License — استعلام اعتبار مجوز شغلی
+**نکته:** مقدارهای `chequeType`: عادی `BANS`، الکترونیک `CHD`، موردی `CHS` و بانکی `CHT`.
 
-`POST https://s.api.ir/api/sw1/License` · پیاده‌سازی: [license.ts](src/services/license.ts)
+### استعلام اعتبار مجوز شغلی — License
 
-**کاربرد:** اعتبار مجوز شغلی (پروانه کسب).
+استعلام اعتبار مجوز شغلی (پروانه کسب) با کد پیگیری.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `trackingCode` | `string` | بله | کد پیگیری مجوز | `"BL123456"` |
+| `trackingCode` | رشته | بله | کد پیگیری مجوز | `BL123456` |
+
+</div>
 
 ```ts
 import { license } from "./src/index.js";
@@ -1935,13 +2330,17 @@ import { license } from "./src/index.js";
 const result = await license("BL123456");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.title, result.data?.expireDate);
 }
 ```
 
-**نمونه‌ی `data`** (`LicenseRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1961,17 +2360,17 @@ if (!result.success) {
 }
 ```
 
-### ۴۹. MedicalLicense — استعلام اعتبار پروانه پزشکی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/MedicalLicense` · پیاده‌سازی: [medical-license.ts](src/services/medical-license.ts)
+### استعلام اعتبار پروانه پزشکی — MedicalLicense
 
-**کاربرد:** اعتبار پروانه پزشکی.
+استعلام اعتبار پروانه پزشکی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `medicalCode` | `string` | بله | کد پیگیری مجوز | `"BL123456"` |
+| `medicalCode` | رشته | بله | کد پیگیری مجوز | `BL123456` |
 
-**مهلت پیش‌فرض این سرویس:** ۶۰ ثانیه — خروجی شامل تصویر QR به‌صورت Base64.
+</div>
 
 ```ts
 import { medicalLicense } from "./src/index.js";
@@ -1979,13 +2378,17 @@ import { medicalLicense } from "./src/index.js";
 const result = await medicalLicense("BL123456");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.firstName, result.data?.lastName);
 }
 ```
 
-**نمونه‌ی `data`** (`MedicalLicenseRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2008,15 +2411,17 @@ if (!result.success) {
 }
 ```
 
-### ۵۰. ActiveLoans — استعلام تسهیلات فعال بانکی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/ActiveLoans` · پیاده‌سازی: [active-loans.ts](src/services/active-loans.ts)
+### استعلام تسهیلات فعال بانکی — ActiveLoans
 
-**کاربرد:** تسهیلات و وام‌های فعال مشتری.
+استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
+| `nationalCode` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+
+</div>
 
 ```ts
 import { activeLoans } from "./src/index.js";
@@ -2024,13 +2429,17 @@ import { activeLoans } from "./src/index.js";
 const result = await activeLoans("0010007700");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.count);
 }
 ```
 
-**نمونه‌ی `data`** (`ActiveLoansRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2048,16 +2457,18 @@ if (!result.success) {
 }
 ```
 
-### ۵۱. PassportStatus — استعلام وضعیت پاسپورت
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/PassportStatus` · پیاده‌سازی: [passport-status.ts](src/services/passport-status.ts)
+### استعلام وضعیت پاسپورت — PassportStatus
 
-**کاربرد:** اعتبار و وضعیت پاسپورت.
+استعلام اعتبار و وضعیت گذرنامه‌ی فرد.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `mobile` | `string` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+
+</div>
 
 ```ts
 import { passportStatus } from "./src/index.js";
@@ -2065,13 +2476,17 @@ import { passportStatus } from "./src/index.js";
 const result = await passportStatus("0010007700", "09120000000");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.passportStatus);
 }
 ```
 
-**نمونه‌ی `data`** (`PassportStatusRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2088,17 +2503,19 @@ if (!result.success) {
 }
 ```
 
-### ۵۲. DrivingScore — استعلام نمره منفی گواهینامه
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/DrivingScore` · پیاده‌سازی: [driving-score.ts](src/services/driving-score.ts)
+### استعلام نمره منفی گواهینامه — DrivingScore
 
-**کاربرد:** نمرات منفی ثبت‌شده روی گواهینامه رانندگی.
+استعلام نمره منفی گواهینامه و اجازه‌ی رانندگی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `mobile` | `string` | بله | شماره موبایل | `"09120000000"` |
-| `licenseNumber` | `string` | بله | شماره گواهینامه | `"20983905093"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `licenseNumber` | رشته | بله | شماره گواهینامه | `20983905093` |
+
+</div>
 
 ```ts
 import { drivingScore } from "./src/index.js";
@@ -2106,80 +2523,38 @@ import { drivingScore } from "./src/index.js";
 const result = await drivingScore("0010007700", "09120000000", "20983905093");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.licenseNumber);
 }
 ```
 
-**نمونه‌ی `data`** (`DrivingScoreRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "licenseNumber": "9380904743",
-  "negativeScore": 2,
-  "offenseCount": 5,
-  "rule": "-"
+  "licenseNumber": "20983905093",
+  "negativeScore": 3,
+  "drivePermission": true
 }
 ```
 
-### ۵۳. DrivingLisense — استعلام گواهینامه رانندگی قدیم
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/DrivingLisense` · پیاده‌سازی: [driving-lisense.ts](src/services/driving-lisense.ts)
+### استعلام گواهینامه رانندگی جدید — DrivingLicense
 
-**کاربرد:** اعتبار گواهینامه رانندگی (نسخه قدیم).
+استعلام اعتبار گواهینامه رانندگی (نسخه جدید).
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `mobile` | `string` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
+| `nationalCode` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
 
-```ts
-import { drivingLisense } from "./src/index.js";
-
-const result = await drivingLisense("0010007700", "09120000000");
-
-if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
-} else {
-  console.log(result.data);
-}
-```
-
-**نمونه‌ی `data`** (`DrivingLisenseRes`):
-
-```json
-{
-  "lisenses": [
-    {
-      "nationalCode": "0010007700",
-      "firstName": "علی",
-      "lastName": "رضایی",
-      "title": "پايه سوم",
-      "requestDate": "1404/01/01",
-      "confirmDate": "1404/01/02",
-      "printDate": "1404/01/03",
-      "postalBarcode": "1234567890235907093971s8003",
-      "rahvarStatus": "تحويل به پست",
-      "lisenseNumber": "17687675",
-      "validYears": "10"
-    }
-  ]
-}
-```
-
-> **نکته:** املای `DrivingLisense` عیناً از OpenAPI حفظ شده است؛ نسخه‌ی جدید سرویس `drivingLicense` است.
-
-### ۵۴. DrivingLicense — استعلام گواهینامه رانندگی جدید
-
-`POST https://s.api.ir/api/sw1/DrivingLicense` · پیاده‌سازی: [driving-license.ts](src/services/driving-license.ts)
-
-**کاربرد:** اعتبار گواهینامه رانندگی (نسخه جدید).
-
-| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
-|---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `mobile` | `string` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
+</div>
 
 ```ts
 import { drivingLicense } from "./src/index.js";
@@ -2187,13 +2562,17 @@ import { drivingLicense } from "./src/index.js";
 const result = await drivingLicense("0010007700", "09120000000");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  for (const item of result.data?.licenses ?? []) console.log(item.licenseType);
 }
 ```
 
-**نمونه‌ی `data`** (`DrivingLicenseRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2203,7 +2582,7 @@ if (!result.success) {
       "firstName": "علی",
       "lastName": "رضایی",
       "licenseNumber": "9901234567",
-      "licenseStatus": "تحويل به پست",
+      "licenseStatus": "تحویل به پست",
       "licenseType": "پایه سوم",
       "requestDate": "1404/01/01",
       "confirmDate": "1404/01/02",
@@ -2216,16 +2595,18 @@ if (!result.success) {
 }
 ```
 
-### ۵۵. MilitaryStatus — استعلام خدمت سربازی
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/MilitaryStatus` · پیاده‌سازی: [military-status.ts](src/services/military-status.ts)
+### استعلام خدمت سربازی — MilitaryStatus
 
-**کاربرد:** وضعیت نظام وظیفه با کد ملی و تاریخ تولد.
+استعلام وضعیت نظام وظیفه با کد ملی و تاریخ تولد.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی شخص جهت استعلام وضعیت نظام وظیفه | `"0012345678"` |
-| `birthDate` | `string` | بله | تاریخ تولد شخص به فرمت yyyy/mm/dd | `"1370/05/20"` |
+| `nationalCode` | رشته | بله | کد ملی | `0012345678` |
+| `birthDate` | رشته | بله | تاریخ تولد شمسی با قالب 1370/05/20 | `1370/05/20` |
+
+</div>
 
 ```ts
 import { militaryStatus } from "./src/index.js";
@@ -2233,13 +2614,17 @@ import { militaryStatus } from "./src/index.js";
 const result = await militaryStatus("0012345678", "1370/05/20");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.isAllowed);
 }
 ```
 
-**نمونه‌ی `data`** (`MilitaryStatusRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2247,32 +2632,85 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** تاریخ تولد به فرمت `yyyy/mm/dd` ارسال شود.
+<div dir="rtl">
 
-### ۵۶. ActivePlates — استعلام پلاک های فعال
+### استعلام پلاک های فعال پرو — ActivePlatesPro
 
-`POST https://s.api.ir/api/sw1/ActivePlates` · پیاده‌سازی: [active-plates.ts](src/services/active-plates.ts)
-
-**کاربرد:** فهرست پلاک‌های فعال یک فرد.
+فهرست پلاک‌های فعال فرد فقط با کد ملی، همراه با محل شماره‌گذاری.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی صاحب خودرو | `"0057684356"` |
-| `mobile` | `string` | بله | شماره موبایل صاحب خودرو | `"09123456789"` |
+| `nationalCode` | رشته | بله | کد ملی | `0057684356` |
+
+</div>
+
+```ts
+import { activePlatesPro } from "./src/index.js";
+
+const result = await activePlatesPro("0057684356");
+
+if (!result.success) {
+  console.log(result.message);
+} else {
+  for (const item of result.data ?? []) console.log(item.plateNumber);
+}
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+[
+  {
+    "plateID": "123456",
+    "plateStatus": {
+      "id": 1,
+      "description": "فعال"
+    },
+    "detachDate": null,
+    "plateCode": "110121111",
+    "plateNumber": "ایران 11 – 1111 ب 11",
+    "numberingPlaceCode": "10",
+    "numberingPlaceDescription": "تهران"
+  }
+]
+```
+
+<div dir="rtl">
+
+**نکته:** فهرست ممکن است خالی باشد.
+
+### استعلام پلاک های فعال — ActivePlates
+
+فهرست پلاک‌های فعال فرد با وضعیت فک و تاریخ.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `nationalCode` | رشته | بله | کد ملی | `0057684356` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09121119999` |
+
+</div>
 
 ```ts
 import { activePlates } from "./src/index.js";
 
-const result = await activePlates("0057684356", "09123456789");
+const result = await activePlates("0057684356", "09121119999");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  for (const item of result.data ?? []) console.log(item.plateNumber);
 }
 ```
 
-**نمونه‌ی `data`** (`ActivePlatesRes[]`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 [
@@ -2287,16 +2725,20 @@ if (!result.success) {
 ]
 ```
 
-### ۵۷. PlateHistory — استعلام تاریخچه پلاک
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/PlateHistory` · پیاده‌سازی: [plate-history.ts](src/services/plate-history.ts)
+**نکته:** فهرست ممکن است خالی باشد.
 
-**کاربرد:** تاریخچه کامل پلاک و مدل خودرو.
+### استعلام تاریخچه پلاک — PlateHistory
+
+تاریخچه‌ی پلاک، مدل خودرو و تاریخ نصب و فک.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `plateNumber` | `string` | بله | پلاک به فرمت : ایران 11 – 1111 ب 11 | `"ایران 11 – 1111 ب 11"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `plateNumber` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
+
+</div>
 
 ```ts
 import { plateHistory } from "./src/index.js";
@@ -2304,13 +2746,17 @@ import { plateHistory } from "./src/index.js";
 const result = await plateHistory("0010007700", "ایران 11 – 1111 ب 11");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  for (const item of result.data?.plateHistory ?? []) console.log(item.installDate);
 }
 ```
 
-**نمونه‌ی `data`** (`PlateHistoryRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2328,107 +2774,168 @@ if (!result.success) {
 }
 ```
 
-### ۵۸. VehicleCard — استعلام کارت و سند خودرو
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/VehicleCard` · پیاده‌سازی: [vehicle-card.ts](src/services/vehicle-card.ts)
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`.
 
-**کاربرد:** اطلاعات کارت خودرو و سند مالکیت.
+### استعلام کارت و سند خودرو — VehicleDocument
+
+استعلام وضعیت کارت خودرو و سند مالکیت.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `plateNumber` | `string` | بله | پلاک به فرمت : ایران 11 – 1111 ب 11 | `"ایران 11 – 1111 ب 11"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `plateNumber` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
+
+</div>
 
 ```ts
-import { vehicleCard } from "./src/index.js";
+import { vehicleDocument } from "./src/index.js";
 
-const result = await vehicleCard("0010007700", "ایران 11 – 1111 ب 11");
+const result = await vehicleDocument("0010007700", "ایران 11 – 1111 ب 11");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.cardIssuanceDate, result.data?.documentIssuanceDate);
 }
 ```
 
-**نمونه‌ی `data`** (`VehicleCardRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "cardPostalBarcode": "1234567890",
   "cardStatus": {
-    "id": 1,
-    "description": "فعال"
+    "code": "1",
+    "description": "صادر شده"
   },
-  "cardIssuanceDate": "2025-01-01T00:00:00",
-  "cardPrintDate": "2025-01-02T00:00:00",
-  "isSmart": true,
+  "cardIssuanceDate": "1401/02/10",
+  "cardPrintDate": "1401/02/12",
+  "isSmartCard": true,
   "cardType": {
-    "id": 1,
-    "description": "نوع A"
+    "code": "1",
+    "description": "کارت هوشمند"
   },
+  "cardPostalBarcode": "123456789012345678901234",
   "documentStatus": 1,
-  "documentIssuanceDate": "2025-01-03T00:00:00",
-  "documentPrintDate": "2025-01-04T00:00:00",
+  "documentIssuanceDate": "1401/02/10",
+  "documentPrintDate": "1401/02/12",
   "documentType": {
-    "id": 1,
-    "description": "نوع سند A"
-  }
+    "code": "1",
+    "description": "سند تک‌برگ"
+  },
+  "documentPostalBarcode": "123456789012345678901234"
 }
 ```
 
-> **نکته:** طبق توضیح OpenAPI فرمت صحیح درج پلاک در این سرویس `635ب11ایران20` است؛ مقدار نمونه‌ی schema `ایران 11 – 1111 ب 11` است.
+<div dir="rtl">
 
-### ۵۹. VehicleInfo — استعلام مشخصات و مدل خودرو
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`.
 
-`POST https://s.api.ir/api/sw1/VehicleInfo` · پیاده‌سازی: [vehicle-info.ts](src/services/vehicle-info.ts)
+### وب سرویس معاینه فنی خودرو — TechnicalInspection
 
-**کاربرد:** شماره موتور، شاسی، VIN و مدل خودرو.
+استعلام معاینه فنی خودرو یا موتورسیکلت و تاریخ انقضای آن.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `plateNumber` | `string` | بله | پلاک به فرمت : ایران 11 – 1111 ب 11 | `"ایران 11 – 1111 ب 11"` |
+| `plateNumber` | رشته | بله | پلاک خودرو یا موتورسیکلت | `ایران 11 - 1111 ب 11` |
+
+</div>
 
 ```ts
-import { vehicleInfo } from "./src/index.js";
+import { technicalInspection } from "./src/index.js";
 
-const result = await vehicleInfo("0010007700", "ایران 11 – 1111 ب 11");
+const result = await technicalInspection("ایران 11 - 1111 ب 11");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.statusDescription, result.data?.expirationDate);
 }
 ```
 
-**نمونه‌ی `data`** (`VehicleInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "name": "پژو 206",
-  "engineNumber": "MHA882UJJAJOAQ",
-  "chassisNumber": "N9JINJWJ2NXVAI31",
-  "vin": "UK3939028JMJ3P202",
-  "model": 1403
+  "vehicle": "سواری",
+  "model": "1400",
+  "statusDescription": "معتبر",
+  "testType": "ادواری",
+  "expirationDate": "1404/05/01"
 }
 ```
 
-> **نکته:** طبق OpenAPI پلاک از چپ به راست وارد می‌شود: ابتدا عدد، سپس حرف، سپس عدد سه‌رقمی و بعد عدد دو رقمی بخش ایران؛ نمونه: `11188ب12`.
+<div dir="rtl">
 
-### ۶۰. VehicleViolation — وب سرویس استعلام خلافی خودرو
+**نکته:** پلاک خودرو ۹ رقمی و پلاک موتورسیکلت ۱۳ رقمی است.
 
-`POST https://s.api.ir/api/sw1/VehicleViolation` · پیاده‌سازی: [vehicle-violation.ts](src/services/vehicle-violation.ts)
+### وب سرویس استعلام جمعی خلافی خودرو — VehicleViolationSummary
 
-**کاربرد:** میزان خلافی‌های خودرو.
+استعلام جمع خلافی‌های خودرو با شناسه قبض و پرداخت.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | `string` | بله | کد ملی | `"0010007700"` |
-| `mobile` | `string` | بله | موبایل با فرمت 09120001111 | `"09120001111"` |
-| `plateNumber` | `string` | بله | پلاک به فرمت : ایران 11 – 1111 ب 11 | `"ایران 11 – 1111 ب 11"` |
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120001111` |
+| `plateNumber` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
 
-**مهلت پیش‌فرض این سرویس:** ۶۰ ثانیه — فهرست کامل خلافی‌ها با جزئیات.
+</div>
+
+```ts
+import { vehicleViolationSummary } from "./src/index.js";
+
+const result = await vehicleViolationSummary("0010007700", "09120001111", "ایران 11 – 1111 ب 11");
+
+if (!result.success) {
+  console.log(result.message);
+} else {
+  console.log(result.data?.warningPrice, result.data?.billID);
+}
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "plateChar": "ایران 11 – 1111 ب 11",
+  "priceStatus": "دارای بدهی",
+  "pageCount": 1,
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "warningPrice": "2500000",
+  "inquiryPrice": "2500000",
+  "enforcementInquiryNumber": "98765"
+}
+```
+
+<div dir="rtl">
+
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`. مبلغ‌ها به ریال است.
+
+### وب سرویس استعلام خلافی خودرو — VehicleViolation
+
+استعلام خلافی‌های خودرو با جزئیات هر تخلف.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `nationalCode` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120001111` |
+| `plateNumber` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
+
+</div>
 
 ```ts
 import { vehicleViolation } from "./src/index.js";
@@ -2436,53 +2943,76 @@ import { vehicleViolation } from "./src/index.js";
 const result = await vehicleViolation("0010007700", "09120001111", "ایران 11 – 1111 ب 11");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  for (const item of result.data?.warnings ?? []) console.log(item.finalPrice);
 }
 ```
 
-**نمونه‌ی `data`** (`VehicleViolationRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "violations": [
+  "warnings": [
     {
-      "id": "A9F3C21B",
-      "type": "توقف دوبله در معابر",
-      "description": "الصاقی",
-      "code": "2085",
-      "price": 600000,
-      "city": "تهران",
-      "location": "تهران، ولیعصر، بهرامی",
-      "serial": "999999999_99",
-      "dataValue": "",
-      "barcode": "BC-784512369",
-      "license": "552411188",
-      "billId": "12345678",
-      "paymentId": "987654321",
-      "date": "1402/07/15 - 11:30",
-      "dateEn": "2023-10-07T11:30:00",
-      "isPayable": true,
-      "policemanCode": "POL-2215",
-      "hasImage": false
+      "serialNumber": "987654321",
+      "violationOccureDate": "1403/07/15",
+      "violationOccureTime": "08:45",
+      "violationDeliveryType": {
+        "description": "دوربین"
+      },
+      "violationAddress": "تهران، بزرگراه همت",
+      "violationType": {
+        "code": "2008",
+        "description": "سرعت غیرمجاز"
+      },
+      "finalPrice": "2500000",
+      "billID": "1100151403410",
+      "payID": "12500134",
+      "hasImage": "1",
+      "warningID": "1234",
+      "investigationAbility": "0",
+      "warningDetailID": "5678"
     }
   ],
-  "totalAmount": 600000,
-  "count": 600000
+  "plateDictation": "یازده ب یک‌صد و یازده ایران یازده",
+  "plateChar": "ایران 11 – 1111 ب 11",
+  "complaintStatus": "0",
+  "complaintDescription": null,
+  "updateDate": "1403/08/01",
+  "inquiryDate": "1403/08/02",
+  "inquiryTime": "10:30",
+  "priceStatus": "دارای بدهی",
+  "pageCount": 1,
+  "trackingCode": "123456",
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "warningPrice": "2500000",
+  "inquiryPrice": "2500000",
+  "enforcementInquiryNumber": "98765",
+  "warningId": "1234",
+  "inquiryPriceDictation": "دو میلیون و پانصد هزار ریال"
 }
 ```
 
-### ۶۱. NationalityStatus — استعلام وضعیت اتباع
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/NationalityStatus` · پیاده‌سازی: [nationality-status.ts](src/services/nationality-status.ts)
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`. مبلغ‌ها به ریال است.
 
-**کاربرد:** اعتبار کارت اتباع از مراجع انتظامی.
+### استعلام وضعیت اتباع — NationalityStatus
+
+استعلام اعتبار کارت اتباع از مراجع انتظامی.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | `string` | بله | کد | `"121302310622"` |
-| `codeType` | `number` | بله | کد شناسایی تبعه=1 فیدا=2 شناسه فراگیر ناجا=3 کد یکتا=4 | `2` |
+| `code` | رشته | بله | کد تبعه، متناسب با `codeType` | `121302310622` |
+| `codeType` | عدد صحیح | بله | نوع کد؛ مقدارها در نکته آمده است | `2` |
+
+</div>
 
 ```ts
 import { nationalityStatus } from "./src/index.js";
@@ -2490,13 +3020,17 @@ import { nationalityStatus } from "./src/index.js";
 const result = await nationalityStatus("121302310622", 2);
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.firstName, result.data?.lastName);
 }
 ```
 
-**نمونه‌ی `data`** (`NationalityStatusRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2525,17 +3059,19 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** مقدار `codeType`: کد شناسایی تبعه=1، فیدا=2، شناسه فراگیر ناجا=3، کد یکتا=4.
+<div dir="rtl">
 
-### ۶۲. WatterBill — وب سرویس قبض آب
+**نکته:** مقدارهای `codeType`: کد شناسایی تبعه = ۱، فیدا = ۲، شناسه فراگیر ناجا = ۳ و کد یکتا = ۴.
 
-`POST https://s.api.ir/api/sw1/WatterBill` · پیاده‌سازی: [watter-bill.ts](src/services/watter-bill.ts)
+### وب سرویس قبض آب — WatterBill
 
-**کاربرد:** وضعیت پرداخت قبض آب.
+بررسی وضعیت پرداخت و بدهی قبض آب.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | `string` | بله | شناسه قبض | `"1100151403410"` |
+| `billID` | رشته | بله | شناسه قبض | `1100151403410` |
+
+</div>
 
 ```ts
 import { watterBill } from "./src/index.js";
@@ -2543,13 +3079,17 @@ import { watterBill } from "./src/index.js";
 const result = await watterBill("1100151403410");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.amount, result.data?.payID);
 }
 ```
 
-**نمونه‌ی `data`** (`WatterBillRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2560,17 +3100,19 @@ if (!result.success) {
 }
 ```
 
-> **نکته:** املای `WatterBill` عیناً از OpenAPI حفظ شده است.
+<div dir="rtl">
 
-### ۶۳. WatterBillInfo — وب سرویس قبض آب با جزئیات
+**نکته:** املای نام سرویس همان املای رسمی OpenAPI است.
 
-`POST https://s.api.ir/api/sw1/WatterBillInfo` · پیاده‌سازی: [watter-bill-info.ts](src/services/watter-bill-info.ts)
+### وب سرویس قبض آب با جزئیات — WatterBillInfo
 
-**کاربرد:** قبض آب به‌همراه مشخصات مشترک.
+وضعیت پرداخت قبض آب به‌همراه مشخصات مشترک.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | `string` | بله | شناسه قبض | `"1100151403410"` |
+| `billID` | رشته | بله | شناسه قبض | `1100151403410` |
+
+</div>
 
 ```ts
 import { watterBillInfo } from "./src/index.js";
@@ -2578,13 +3120,17 @@ import { watterBillInfo } from "./src/index.js";
 const result = await watterBillInfo("1100151403410");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.amount, result.data?.payID);
 }
 ```
 
-**نمونه‌ی `data`** (`WatterBillInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2603,7 +3149,7 @@ if (!result.success) {
     "previousNumber": 1050,
     "currentNumber": 1150
   },
-  "print": "",
+  "print": "...",
   "amount": 150000,
   "billID": "1100151403410",
   "payID": "987654321",
@@ -2611,15 +3157,19 @@ if (!result.success) {
 }
 ```
 
-### ۶۴. GasBill — وب سرویس قبض گاز
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/GasBill` · پیاده‌سازی: [gas-bill.ts](src/services/gas-bill.ts)
+**نکته:** املای نام سرویس همان املای رسمی OpenAPI است.
 
-**کاربرد:** وضعیت پرداخت و بدهی قبض گاز.
+### وب سرویس قبض گاز — GasBill
+
+بررسی وضعیت پرداخت و بدهی قبض گاز.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | `string` | بله | شناسه قبض | `"1100151403410"` |
+| `billID` | رشته | بله | شناسه قبض | `1100151403410` |
+
+</div>
 
 ```ts
 import { gasBill } from "./src/index.js";
@@ -2627,13 +3177,17 @@ import { gasBill } from "./src/index.js";
 const result = await gasBill("1100151403410");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.amount, result.data?.payID);
 }
 ```
 
-**نمونه‌ی `data`** (`GasBillRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2644,15 +3198,17 @@ if (!result.success) {
 }
 ```
 
-### ۶۵. GasBillInfo — وب سرویس قبض گاز با جزئیات
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/GasBillInfo` · پیاده‌سازی: [gas-bill-info.ts](src/services/gas-bill-info.ts)
+### وب سرویس قبض گاز با جزئیات — GasBillInfo
 
-**کاربرد:** قبض گاز به‌همراه مشخصات اشتراک.
+وضعیت پرداخت قبض گاز به‌همراه مشخصات اشتراک.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | `string` | بله | شناسه اشتراک | `"1100151403410"` |
+| `billID` | رشته | بله | شناسه اشتراک | `1100151403410` |
+
+</div>
 
 ```ts
 import { gasBillInfo } from "./src/index.js";
@@ -2660,13 +3216,17 @@ import { gasBillInfo } from "./src/index.js";
 const result = await gasBillInfo("1100151403410");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.amount, result.data?.payID);
 }
 ```
 
-**نمونه‌ی `data`** (`GasBillInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2685,7 +3245,7 @@ if (!result.success) {
     "previousNumber": 1050,
     "currentNumber": 1150
   },
-  "print": "",
+  "print": "...",
   "amount": 150000,
   "billID": "1100151403410",
   "payID": "987654321",
@@ -2693,15 +3253,19 @@ if (!result.success) {
 }
 ```
 
-### ۶۶. PowerBill — وب سرویس قبض برق
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/PowerBill` · پیاده‌سازی: [power-bill.ts](src/services/power-bill.ts)
+**نکته:** در این سرویس، `billID` شناسه اشتراک است.
 
-**کاربرد:** وضعیت پرداخت قبض برق.
+### وب سرویس قبض برق — PowerBill
+
+بررسی وضعیت پرداخت و بدهی قبض برق.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | `string` | بله | شناسه قبض | `"1100151403410"` |
+| `billID` | رشته | بله | شناسه قبض | `1100151403410` |
+
+</div>
 
 ```ts
 import { powerBill } from "./src/index.js";
@@ -2709,13 +3273,17 @@ import { powerBill } from "./src/index.js";
 const result = await powerBill("1100151403410");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.amount, result.data?.payID);
 }
 ```
 
-**نمونه‌ی `data`** (`PowerBillRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2726,15 +3294,17 @@ if (!result.success) {
 }
 ```
 
-### ۶۷. PowerBillInfo — وب سرویس قبض برق با جزئیات
+<div dir="rtl">
 
-`POST https://s.api.ir/api/sw1/PowerBillInfo` · پیاده‌سازی: [power-bill-info.ts](src/services/power-bill-info.ts)
+### وب سرویس قبض برق با جزئیات — PowerBillInfo
 
-**کاربرد:** قبض برق به‌همراه مشخصات مشترک.
+وضعیت پرداخت قبض برق به‌همراه مشخصات مشترک.
 
 | پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | `string` | بله | شناسه قبض | `"1100151403410"` |
+| `billID` | رشته | بله | شناسه قبض | `1100151403410` |
+
+</div>
 
 ```ts
 import { powerBillInfo } from "./src/index.js";
@@ -2742,13 +3312,17 @@ import { powerBillInfo } from "./src/index.js";
 const result = await powerBillInfo("1100151403410");
 
 if (!result.success) {
-  console.log(`❌ ${result.message} (code: ${result.code})`);
+  console.log(result.message);
 } else {
-  console.log(result.data);
+  console.log(result.data?.amount, result.data?.payID);
 }
 ```
 
-**نمونه‌ی `data`** (`PowerBillInfoRes`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2767,7 +3341,7 @@ if (!result.success) {
     "previousNumber": 1050,
     "currentNumber": 1150
   },
-  "print": "",
+  "print": "...",
   "amount": 150000,
   "billID": "1100151403410",
   "payID": "987654321",
@@ -2775,160 +3349,236 @@ if (!result.success) {
 }
 ```
 
+<div dir="rtl">
+
+### وب سرویس قبض موبایل — MobileBill
+
+بررسی وضعیت پرداخت و بدهی قبض موبایل.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `mobile` | رشته | بله | شماره موبایل | `09120000000` |
+
+</div>
+
+```ts
+import { mobileBill } from "./src/index.js";
+
+const result = await mobileBill("09120000000");
+
+if (!result.success) {
+  console.log(result.message);
+} else {
+  console.log(result.data?.amount, result.data?.payID);
+}
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "amount": 125000,
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "date": "1403/08/01"
+}
+```
+
+<div dir="rtl">
+
+### وب سرویس قبض تلفن ثابت — TelBill
+
+بررسی وضعیت پرداخت و بدهی قبض تلفن ثابت.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `tel` | رشته | بله | شماره تلفن ثابت همراه با کد شهر | `02188001111` |
+
+</div>
+
+```ts
+import { telBill } from "./src/index.js";
+
+const result = await telBill("02188001111");
+
+if (!result.success) {
+  console.log(result.message);
+} else {
+  console.log(result.data?.amount, result.data?.payID);
+}
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "amount": 125000,
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "date": "1403/08/01"
+}
+```
+
+<div dir="rtl">
+
 ---
 
 ## ۷. سناریوهای پرکاربرد
 
-الگوی ثابت هر سناریو: **اعتبارسنجی ورودی قبل از ارسال** (تا اعتبار حساب بابت درخواست نامعتبر مصرف نشود) → **یک فراخوانی** → بررسی `success` → تفسیر `data` مطابق نوع آن در OpenAPI → پیام مناسب به کاربر. **شکست یعنی توقف:** پس از `success === false` پیام نمایش داده می‌شود و برنامه متوقف می‌شود؛ هیچ فراخوانی خودکار دوم، هیچ fallback خودکار و هیچ تلاش مجدد.
+الگوی هر سناریو یکی است: بررسی ورودی، یک فراخوانی، بررسی `success` و سپس استفاده از `data`. اگر نتیجه ناموفق بود، برنامه پیام را نشان می‌دهد و متوقف می‌شود.
 
-### سناریوی ۱ — کد یک‌بارمصرف پیامکی با انقضا (`smsOtp`، `data: boolean`)
+### ارسال کد تایید پیامکی — SmsOTP
 
-کد سمت برنامه با `crypto.randomInt` تولید می‌شود، با زمان انقضا ذخیره می‌شود (برای تست `Map` درون‌حافظه‌ای؛ در production از Redis استفاده کنید)، بررسی ورودی کاربر شامل مقایسه + انقضا + حذف پس از مصرف است و ارسال مجدد محدودیت زمانی دارد.
+کد با `randomInt` ساخته و با زمان انقضا نگه‌داری می‌شود. متغیر `store` فقط برای تست است؛ در محیط اصلی از Redis استفاده کنید.
+
+</div>
 
 ```ts
 import { randomInt } from "node:crypto";
 import { smsOtp } from "./src/index.js";
 
-const otpStore = new Map<string, { code: string; expiresAt: number }>(); // production: Redis
-const TTL_MS = 2 * 60 * 1000;      // اعتبار کد: ۲ دقیقه
-const RESEND_MS = 60 * 1000;       // حداقل فاصله‌ی ارسال مجدد: ۱ دقیقه
+const store = new Map<string, { code: string; sentAt: number; expiresAt: number }>();
 
-export async function sendLoginCode(mobile: string): Promise<string | null> {
-  if (!/^09\d{9}$/.test(mobile)) return "شماره موبایل معتبر نیست.";               // اعتبارسنجی قبل از ارسال
-  const last = otpStore.get(mobile);
-  if (last && last.expiresAt - TTL_MS + RESEND_MS > Date.now()) return "لطفاً یک دقیقه صبر کنید.";
-  const code = String(randomInt(100000, 999999));                                 // تولید سمت برنامه
-  const result = await smsOtp(code, mobile, 1);                                   // یک فراخوانی
-  if (!result.success || result.data !== true) return result.message ?? "ارسال انجام نشد."; // شکست یعنی توقف
-  otpStore.set(mobile, { code, expiresAt: Date.now() + TTL_MS });
-  return null;                                                                    // کد را هرگز در پاسخ HTTP یا لاگ برنگردانید
+async function sendCode(mobile: string): Promise<string> {
+  if (!/^09\d{9}$/.test(mobile)) return "شماره موبایل درست نیست.";
+
+  const last = store.get(mobile);
+  if (last && Date.now() - last.sentAt < 120_000) return "کمی بعد دوباره درخواست دهید.";
+
+  const code = String(randomInt(100000, 1000000));
+  const result = await smsOtp(code, mobile);
+  if (!result.success || !result.data) return result.message ?? "کد ارسال نشد.";
+
+  store.set(mobile, { code, sentAt: Date.now(), expiresAt: Date.now() + 180_000 });
+  return "کد تایید ارسال شد.";
 }
 
-export function verifyLoginCode(mobile: string, input: string): boolean {
-  const entry = otpStore.get(mobile);
-  if (!entry || entry.expiresAt < Date.now()) return false;                      // نبود یا انقضا
-  otpStore.delete(mobile);                                                        // حذف پس از مصرف
-  return entry.code === input;
-}
+console.log(await sendCode("09120000000"));
 ```
 
-### سناریوی ۲ — ارسال پیامک خدماتی گروهی (`sendSms`، `data: number`)
+<div dir="rtl">
+
+هنگام بررسی کد، زمان انقضا را کنترل کنید و کد را پس از اولین استفاده‌ی موفق حذف کنید. کد را هرگز در پاسخ HTTP یا لاگ نیاورید.
+
+### ارسال پیامک خدماتی — SendSms
+
+شماره‌ها پیش از ارسال بررسی می‌شوند تا برای درخواست نادرست هزینه‌ای پرداخت نشود.
+
+</div>
 
 ```ts
 import { sendSms } from "./src/index.js";
 
-export async function notifyShipment(mobiles: string[], trackingCode: string): Promise<void> {
-  const valid = mobiles.filter((m) => /^09\d{9}$/.test(m));                       // اعتبارسنجی قبل از ارسال
-  if (valid.length === 0) {
-    console.log("هیچ شماره‌ی معتبری وجود ندارد.");
-    return;
-  }
+async function notify(message: string, mobiles: string[]): Promise<string> {
+  if (!mobiles.every((mobile) => /^09\d{9}$/.test(mobile))) return "یکی از شماره‌ها درست نیست.";
 
-  const result = await sendSms(`کاربر گرامی بسته شما با شماره ${trackingCode} به پست ارسال شد`, valid); // یک فراخوانی
+  const result = await sendSms(message, mobiles);
+  if (!result.success) return result.message ?? "پیامک ثبت نشد.";
 
-  if (!result.success) {
-    console.log(`❌ ${result.message} (code: ${result.code})`);                    // شکست یعنی توقف؛ بدون تلاش مجدد
-    return;
-  }
-
-  console.log(`✅ ارسال انجام شد. مقدار عددی برگشتی سرویس: ${result.data}`);       // data از نوع number
+  return `پیامک ثبت شد. مقدار نتیجه: ${result.data}`;
 }
+
+console.log(await notify("بسته شما ارسال شد", ["09120001111", "09120002222"]));
 ```
 
-### سناریوی ۳ — استعلام نام دارنده شبا (`ibanInfo`، `data: IbanInfoRes`)
+<div dir="rtl">
+
+### نمایش نام دارنده‌ی شبا — IbanInfo
+
+پیش از واریز وجه، نام دارنده و بانک شبا را به کاربر نشان دهید.
+
+</div>
 
 ```ts
 import { ibanInfo } from "./src/index.js";
 
-export async function checkIban(iban: string): Promise<void> {
-  if (!/^IR\d{24}$/.test(iban)) {                                                 // اعتبارسنجی قبل از ارسال
-    console.log("شماره شبا باید با IR شروع شود و ۲۶ کاراکتر باشد.");
-    return;
-  }
+async function ibanOwner(iban: string): Promise<string> {
+  if (!/^IR\d{24}$/.test(iban)) return "شماره شبا درست نیست.";
 
-  const result = await ibanInfo(iban);                                            // یک فراخوانی
+  const result = await ibanInfo(iban);
+  if (!result.success || !result.data) return result.message ?? "اطلاعاتی پیدا نشد.";
 
-  if (!result.success || result.data === null) {
-    console.log(`❌ ${result.message} (code: ${result.code})`);                    // شکست یعنی توقف
-    return;
-  }
-
-  const { name, bankName, active } = result.data;                                 // data از نوع IbanInfoRes
-  console.log(active ? `✅ ${name} — ${bankName}` : `⚠️ شبا غیرفعال است (${bankName})`);
+  const { name, bankName, active } = result.data;
+  return `دارنده: ${name}، بانک: ${bankName}، وضعیت: ${active ? "فعال" : "غیرفعال"}`;
 }
+
+console.log(await ibanOwner("IR820540102680020817909002"));
 ```
+
+<div dir="rtl">
 
 ---
 
-## ۸. تست بدون هزینه
+## ۸. بررسی اتصال و کلید
 
-سرویس **Echo** روی `https://s.api.ir/api/sandbox/echo` **بدون هزینه و بدون نیاز به اعتبار** است و برای بررسی صحت کلید و باز بودن مسیر شبکه به کار می‌رود. این مسیر در OpenAPI وجود دارد و تابع [echo.ts](src/services/echo.ts) از آن تولید شده است؛ فیلد `tokenStatus` در `data` وضعیت کلید شما را نشان می‌دهد.
+سرویس `Echo` رایگان است و ساختار پاسخ آن با بقیه یکسان است:
 
-نمونه‌ی تست اتصال، مناسب برای health check:
+</div>
 
 ```ts
 import { echo } from "./src/index.js";
 
-export async function healthCheck(): Promise<boolean> {
-  const result = await echo("api.ir", 10); // مهلت ۱۰ ثانیه فقط برای همین فراخوانی
+const result = await echo("علی");
 
-  if (!result.success || result.data === null) {
-    console.log(`❌ اتصال یا کلید مشکل دارد: ${result.message} (code: ${result.code})`);
-    return false;
-  }
-
-  console.log(`✅ اتصال برقرار است. وضعیت کلید: ${result.data.tokenStatus}`);
-  return true;
+if (!result.success) {
+  console.log(result.message);
+} else {
+  console.log(result.data?.tokenStatus ? "اتصال و کلید درست است." : "کلید را در APIIR_TOKEN تنظیم کنید.");
 }
 ```
+
+<div dir="rtl">
+
+- **اتصال:** اگر `success` برابر `true` بود، ارتباط با سرور برقرار است.
+- **کلید:** درستی کلید فقط از `data.tokenStatus` معلوم می‌شود، چون `Echo` با کلید نامعتبر هم پاسخ موفق می‌دهد.
 
 ---
 
 ## ۹. مدیریت خطا
 
-**قاعده‌ی تفسیر خروجی:** شما فقط `success` را بررسی می‌کنید.
+فقط `success` را بررسی کنید. دلیل ناموفق بودن در `message` و معادل عددی آن در `code` است. از مقدار `code` نمی‌توان فهمید که درخواست به سرور رسیده است یا نه.
 
-- `success === true` یعنی پاسخ پردازش شده و قابل استفاده است و `data` نتیجه‌ی موردنظر را دارد.
-- هر چیزی غیر از آن یعنی ناموفق؛ دلیل در `message` و معادل عددی همان دلیل در `code` است.
-- مقدار `code` (از جمله `0`) رسیدن یا نرسیدن درخواست به سرور را تعیین نمی‌کند؛ از آن چنین تفسیری نکنید.
-- `code === 401` یعنی مشکل کلید (تنظیم‌نشده، نامعتبر یا خارج از محدودیت IP).
-- **کد HTTP در این SDK وجود ندارد.** همه‌ی پاسخ‌ها، حتی ۴۰۱، با همان قالب `success / code / message / data` برمی‌گردند. OpenAPI جدول کد خطای دیگری تعریف نکرده است.
-
-خطاهای رایج:
-
-| نشانه | علت محتمل | راه‌حل |
+| نشانه | علت احتمالی | راه‌حل |
 |---|---|---|
-| `code === 401` | توکن تنظیم‌نشده یا نامعتبر | `APIIR_TOKEN` را تنظیم کنید؛ کلید و محدودیت IP را در `https://p.api.ir` بررسی کنید |
-| `message` شامل خطای اتصال یا DNS | بسته بودن مسیر خروجی سرور به `s.api.ir` | دسترسی خروجی HTTPS سرور را باز کنید |
-| `message` شامل خطای گواهی (certificate) | محیط داخلی با گواهی مشکل‌دار | گواهی معتبر نصب کنید؛ فقط به‌صورت موقت `config.sslVerify = false` |
-| `message` شامل `timeout` یا `aborted` | پایان مهلت پاسخ | `timeout` همان فراخوانی را بیشتر کنید (بخش ۳) |
-| خطای `process is not defined` یا مشابه | اجرای اشتباه SDK در مرورگر | SDK را فقط سمت سرور اجرا کنید |
+| کد `401` | کلید تنظیم نشده، نامعتبر یا محدود به IP دیگر است | کلید را از `https://p.api.ir` دوباره کپی و محدودیت IP آن را بررسی کنید |
+| پیام خطای اتصال یا DNS | مسیر خروجی سرور شما به `s.api.ir` بسته است | فایروال یا پروکسی سرور را بررسی کنید |
+| پیام خطای گواهی SSL | گواهی‌های سرور شما قدیمی است | به‌روزرسانی Node.js یا گواهی‌های ریشه‌ی سرور |
+| پایان زمان انتظار | پاسخ در زمان تعیین‌شده نرسیده است | مقدار Timeout همان فراخوانی را بیشتر کنید |
+| خطای CORS در مرورگر | کد در سمت کاربر اجرا شده است | فراخوانی را به سمت سرور ببرید |
 
-> ⚠️ **از حلقه‌ی بی‌نهایت بپرهیزید.** retry خودکار توصیه نمی‌شود؛ هر فراخوانی هزینه دارد. پس از شکست، پیام را نمایش دهید و متوقف شوید.
+> پس از پاسخ ناموفق، درخواست را خودکار تکرار نکنید؛ هر فراخوانی ممکن است از اعتبار حساب کم کند. پیام را به کاربر نشان دهید و منتظر تصمیم او بمانید.
 
 ---
 
 ## ۱۰. نکات امنیتی و عملیاتی
 
-- **توکن فقط سمت سرور و در متغیر محیطی** `APIIR_TOKEN` نگهداری شود؛ هرگز در مخزن کد commit نشود.
-- در **Next.js** از Route Handler یا Server Action استفاده کنید و **هرگز** توکن را در متغیر `NEXT_PUBLIC_` قرار ندهید.
-- **پس از تحویل پروژه کلید را حذف کنید** و مالک پروژه کلید خودش را در `https://p.api.ir` بسازد. برای هر نرم‌افزار یک کلید مجزا بسازید.
-- روی فرم‌ها **قفل ضد ارسال دوباره** بگذارید تا یک کلیک چندباره چند فراخوانی (و چند بار هزینه) ایجاد نکند.
-- **ورودی کاربر را قبل از ارسال اعتبارسنجی کنید** (طول کد ملی، فرمت موبایل، فرمت شبا) تا اعتبار حساب بابت درخواست نامعتبر مصرف نشود.
-- محدودیت IP هر کلید را در پنل فعال کنید تا کلید فقط از سرور شما قابل استفاده باشد.
-- هیچ‌وقت پاسخ سرویس یا کدهای یک‌بارمصرف را در لاگ یا پاسخ HTTP به کاربر برنگردانید.
+- **سمت سرور:** کلید هرگز به مرورگر نرسد. در Next.js از Route Handler یا Server Action استفاده کنید و نام کلید با <code dir="ltr">NEXT_PUBLIC_</code> شروع نشود.
+- **نگه‌داری کلید:** فایل دارای کلید واقعی را در گیت قرار ندهید و از متغیر محیطی استفاده کنید.
+- **ورودی کاربر:** پیش از ارسال، قالب کد ملی، موبایل، شبا و کد پستی را بررسی کنید.
+- **ارسال دوباره‌ی فرم:** پس از کلیک، دکمه را غیرفعال کنید تا یک کاربر چند درخواست هم‌زمان نفرستد.
+- **محدودیت IP:** برای کلیدهای سرور، محدودیت IP را در پنل فعال کنید.
+- **مالکیت کلید:** پس از تحویل پروژه، کلید خود را حذف کنید تا مالک پروژه کلید خودش را بسازد.
 
 ---
 
 ## ۱۱. پشتیبانی و منابع
 
-| منبع | آدرس |
-|---|---|
-| پنل کاربری | `https://p.api.ir` |
-| نمونه‌کد سایر زبان‌ها | `https://s.api.ir/code` |
-| OpenAPI به‌روز | `https://s.api.ir/json` |
-| مستندات Postman | `https://documenter.getpostman.com/view/40733477/2sAYJ7gJsi` |
-| وضعیت و اپتایم سرویس‌ها | `https://status.api.ir/status/api-ir` |
-| ایمیل | `info@api.ir` |
-| تلفن | `90002244` |
-| وب‌سایت | `https://api.ir` |
+- وب‌سایت `https://api.ir`
+- پنل کاربری `https://p.api.ir`
+- نمونه‌کد زبان‌ها `https://s.api.ir/code`
+- نسخه‌ی به‌روز OpenAPI در `https://s.api.ir/json`
+- مستندات Postman در `https://documenter.getpostman.com/view/40733477/2sAYJ7gJsi`
+- وضعیت سرویس‌ها `https://status.api.ir/status/api-ir`
+- ایمیل `info@api.ir`
+- تلفن `90002244`
+- مخزن `https://github.com/api-ir/typescript-sdk`
+
+</div>

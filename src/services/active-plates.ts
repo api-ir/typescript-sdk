@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — استعلام پلاک های فعال
- * سرویس ActivePlates: فهرست پلاک‌های فعال یک فرد
+ * API.IR TypeScript SDK
+ * استعلام پلاک های فعال
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/ActivePlates";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی استعلام پلاک های فعال */
 export interface ActivePlatesRes {
   /** کد ملی دارنده پلاک */
   nationalCode: string | null;
@@ -29,19 +26,17 @@ export interface ActivePlatesRes {
 }
 
 /**
- * استعلام پلاک های فعال
+ * فهرست پلاک‌های فعال فرد با وضعیت فک و تاریخ
  *
- * سرویس «لیست پلاک‌های فعال» امکان دسترسی ساده و امن به تمام پلاک‌های فعال متعلق به یک فرد را فراهم می‌کند. با وارد کردن کد ملی و شماره موبایل، می‌توانید فهرست کامل پلاک‌ها، وضعیت فعال یا فک‌شده بودن هر پلاک، تاریخ فک و توضیحات مربوط به آن را مشاهده کنید. این سرویس برای مدیریت خودروها، بررسی سوابق مالکیت و کنترل دارایی‌ها بسیار کاربردی است و به افراد و سازمان‌ها اجازه می‌دهد اطلاعات پلاک‌ها را بدون پیچیدگی فنی، سریع و دقیق در اختیار داشته باشند.
- *
- * @param nationalCode کد ملی صاحب خودرو
- * @param mobile شماره موبایل صاحب خودرو
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع ActivePlatesRes[] است
+ * @param nationalCode کد ملی
+ * @param mobile شماره موبایل با قالب 09120001111
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns فهرست نتیجه در data
  */
-export async function activePlates(
+export function activePlates(
   nationalCode: string,
   mobile: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<ActivePlatesRes[]>> {
   return request<ActivePlatesRes[]>(URL, { nationalCode, mobile }, timeout);
 }

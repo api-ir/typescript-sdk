@@ -1,18 +1,23 @@
 /**
- * API.IR TypeScript SDK — استعلام تسهیلات فعال بانکی
- * سرویس ActiveLoans: تسهیلات و وام‌های فعال مشتری
+ * API.IR TypeScript SDK
+ * استعلام تسهیلات فعال بانکی
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/ActiveLoans";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
+/** نتیجه‌ی استعلام تسهیلات فعال بانکی */
+export interface ActiveLoansRes {
+  /** تعداد تسهیلات فعال کاربر */
+  count: number;
+  /** info */
+  info: ActiveLoansDetails | null;
+}
 
+/** بخشی از نتیجه: ActiveLoansDetails */
 export interface ActiveLoansDetails {
   /** کد ملی کاربر */
   nationalCode: string | null;
@@ -32,24 +37,16 @@ export interface ActiveLoansDetails {
   dishonored: number;
 }
 
-export interface ActiveLoansRes {
-  /** تعداد تسهیلات فعال کاربر */
-  count: number;
-  info: ActiveLoansDetails | null;
-}
-
 /**
- * استعلام تسهیلات فعال بانکی
- *
- * وب‌سرویس استعلام تسهیلات فعال روشی آسان برای مشاهده تسهیلات و وام‌های فعال مشتری است. از مجموع وام‌های دریافتی و مانده بدهی گرفته تا تسهیلات سررسید گذشته یا معوق اطلاع یابید. این سرویس یکی از روش های ایده‌آل برای اعتبارسنجی، تصمیم‌گیری مالی و افزایش شفافیت در فروش اقساطی خواهد بود
+ * استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات
  *
  * @param nationalCode کد ملی یا شناسه ملی
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع ActiveLoansRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.count
  */
-export async function activeLoans(
+export function activeLoans(
   nationalCode: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<ActiveLoansRes>> {
   return request<ActiveLoansRes>(URL, { nationalCode }, timeout);
 }

@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — وب سرویس تشخیص موقعیت IP
- * سرویس IPLocation: موقعیت جغرافیایی یک IP
+ * API.IR TypeScript SDK
+ * وب سرویس تشخیص موقعیت IP
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/IPLocation";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی وب سرویس تشخیص موقعیت IP */
 export interface IPLocationRes {
   /** آی پی استعلام شده */
   query: string | null;
@@ -45,17 +42,15 @@ export interface IPLocationRes {
 }
 
 /**
- * وب سرویس تشخیص موقعیت IP
+ * دریافت موقعیت جغرافیایی یک IP
  *
- * لوکیشن یک IP را بر می گرداند
- *
- * @param ip آی پی ورژن 4
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع IPLocationRes است
+ * @param ip نشانی IP نسخه‌ی ۴
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.country
  */
-export async function ipLocation(
+export function ipLocation(
   ip: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<IPLocationRes>> {
   return request<IPLocationRes>(URL, { ip }, timeout);
 }

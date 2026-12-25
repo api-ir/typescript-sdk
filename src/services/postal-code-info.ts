@@ -1,18 +1,15 @@
 /**
- * API.IR TypeScript SDK — سرویس استعلام کدپستی
- * سرویس PostalCodeInfo: آدرس دقیق از کد پستی
+ * API.IR TypeScript SDK
+ * سرویس استعلام کدپستی
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/PostalCodeInfo";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
-
+/** نتیجه‌ی سرویس استعلام کدپستی */
 export interface PostalCodeInfoRes {
   /** استان */
   province: string | null;
@@ -41,17 +38,15 @@ export interface PostalCodeInfoRes {
 }
 
 /**
- * سرویس استعلام کدپستی
+ * استعلام آدرس دقیق یک کد پستی از پست
  *
- * با این وب سرویس می توانید با داشتن کد پستی آدرس دقیق آن را از پست استعلام کنید
- *
- * @param postalCode کد پستی
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع PostalCodeInfoRes است
+ * @param postalCode کد پستی ۱۰ رقمی
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.address
  */
-export async function postalCodeInfo(
+export function postalCodeInfo(
   postalCode: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<PostalCodeInfoRes>> {
   return request<PostalCodeInfoRes>(URL, { postalCode }, timeout);
 }

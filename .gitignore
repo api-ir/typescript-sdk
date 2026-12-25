@@ -1,15 +1,15 @@
 # وابستگی‌ها
 node_modules/
 
-# خروجی build — با `npm run build` داخل apiir/ ساخته می‌شود
-apiir/dist/
+# خروجی build
+/dist/
 
 # لاگ‌ها و فایل‌های موقت
 npm-debug.log*
 *.log
 *.tsbuildinfo
 
-# متغیرهای محیطی — توکن api.ir هرگز commit نشود
+# متغیرهای محیطی — کلید api.ir هرگز commit نشود
 .env
 .env.*
 

@@ -1,6 +1,6 @@
 /**
- * API.IR TypeScript SDK — استعلام اعتبار پروانه پزشکی
- * سرویس MedicalLicense: اعتبار پروانه پزشکی
+ * API.IR TypeScript SDK
+ * استعلام اعتبار پروانه پزشکی
  *
  * @see https://api.ir
  */
@@ -9,24 +9,7 @@ import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/MedicalLicense";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — خروجی شامل تصویر QR به‌صورت Base64 */
-const DEFAULT_TIMEOUT = 60;
-
-export interface LicenseInfo {
-  /** نوع مجوز */
-  licenseType: string | null;
-  /** شهر مجوز */
-  licenseCity: string | null;
-  /** مدرک مرتبط */
-  relatedDegree: string | null;
-  /** تاریخ انقضا */
-  expireDate: string | null;
-  /** تصویر کد QR به صورت Base64 */
-  qrCodeBase64: string | null;
-  /** وضعیت فعال بودن */
-  isActive: boolean | null;
-}
-
+/** نتیجه‌ی استعلام اعتبار پروانه پزشکی */
 export interface MedicalLicenseRes {
   /** نام */
   firstName: string | null;
@@ -44,18 +27,32 @@ export interface MedicalLicenseRes {
   licenses: LicenseInfo[];
 }
 
+/** بخشی از نتیجه: LicenseInfo */
+export interface LicenseInfo {
+  /** نوع مجوز */
+  licenseType: string | null;
+  /** شهر مجوز */
+  licenseCity: string | null;
+  /** مدرک مرتبط */
+  relatedDegree: string | null;
+  /** تاریخ انقضا */
+  expireDate: string | null;
+  /** تصویر کد QR به صورت Base64 */
+  qrCodeBase64: string | null;
+  /** وضعیت فعال بودن */
+  isActive: boolean | null;
+}
+
 /**
  * استعلام اعتبار پروانه پزشکی
  *
- * با این وب سرویس می توانید اعتبار پروانه پزشکی را استعلام بگیرید
- *
  * @param medicalCode کد پیگیری مجوز
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه — خروجی شامل تصویر QR به‌صورت Base64
- * @returns مقدار data از نوع MedicalLicenseRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.firstName
  */
-export async function medicalLicense(
+export function medicalLicense(
   medicalCode: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<MedicalLicenseRes>> {
   return request<MedicalLicenseRes>(URL, { medicalCode }, timeout);
 }

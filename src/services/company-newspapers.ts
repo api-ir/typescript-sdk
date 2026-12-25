@@ -1,6 +1,6 @@
 /**
- * API.IR TypeScript SDK — استعلام اگهی های روزنامه رسمی
- * سرویس CompanyNewspapers: آگهی‌های روزنامه رسمی و محلی شرکت
+ * API.IR TypeScript SDK
+ * استعلام اگهی های روزنامه رسمی
  *
  * @see https://api.ir
  */
@@ -9,9 +9,7 @@ import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/CompanyNewspapers";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — فهرست آگهی‌ها به‌همراه متن کامل روزنامه رسمی */
-const DEFAULT_TIMEOUT = 60;
-
+/** نتیجه‌ی استعلام اگهی های روزنامه رسمی */
 export interface CompanyNewspapersRes {
   /** شناسه */
   newsID: number | null;
@@ -38,17 +36,15 @@ export interface CompanyNewspapersRes {
 }
 
 /**
- * استعلام اگهی های روزنامه رسمی
- *
- * این وب سرویس اطلاعات آگهی‌های منتشر شده در روزنامه‌های رسمی و محلی شرکت ها استعلام می نماید. این سرویس برای بررسی صحت آگهی‌ها، اطلاع‌رسانی قانونی و پیگیری موضوعات مرتبط با کسب‌وکارها و افراد کاربردی است.
+ * استعلام آگهی‌های منتشرشده‌ی شرکت در روزنامه‌های رسمی
  *
  * @param nationalID شناسه ملی شرکت
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه — فهرست آگهی‌ها به‌همراه متن کامل روزنامه رسمی
- * @returns مقدار data از نوع CompanyNewspapersRes[] است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns فهرست نتیجه در data
  */
-export async function companyNewspapers(
+export function companyNewspapers(
   nationalID: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<CompanyNewspapersRes[]>> {
   return request<CompanyNewspapersRes[]>(URL, { nationalID }, timeout);
 }

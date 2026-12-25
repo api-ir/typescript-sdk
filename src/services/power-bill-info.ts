@@ -1,20 +1,33 @@
 /**
- * API.IR TypeScript SDK — وب سرویس قبض برق با جزئیات
- * سرویس PowerBillInfo: قبض برق به‌همراه مشخصات مشترک
+ * API.IR TypeScript SDK
+ * وب سرویس قبض برق با جزئیات
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/PowerBillInfo";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
+/** نتیجه‌ی وب سرویس قبض برق با جزئیات */
+export interface PowerBillInfoRes {
+  /** info */
+  info: PowerBillDetails | null;
+  /** print */
+  print: string;
+  /** مبلغ */
+  amount: number;
+  /** شناسه قبض */
+  billID: string;
+  /** شناسه پرداخت */
+  payID: string;
+  /** تاریخ */
+  date: string;
+}
 
+/** بخشی از نتیجه: PowerBillDetails */
 export interface PowerBillDetails {
-  /** تام مشترک */
+  /** نام مشترک */
   ownerName: string | null;
   /** آدرس */
   address: string | null;
@@ -42,31 +55,16 @@ export interface PowerBillDetails {
   currentNumber: number | null;
 }
 
-export interface PowerBillInfoRes {
-  info: PowerBillDetails | null;
-  print: string;
-  /** مبلغ */
-  amount: number;
-  /** شناسه قبض */
-  billID: string;
-  /** شناسه پرداخت */
-  payID: string;
-  /** تاریخ */
-  date: string;
-}
-
 /**
- * وب سرویس قبض برق با جزئیات
- *
- * اطلاعات مربوط به وضعیت پرداخت قبوض برق + مشخصات مشترک را استعلام می نماید. این سرویس به مشترکین کمک می کند تا از وضعیت مصرف و پرداخت های خود به صورت دقیق مطلع شوند و مدیریت بهتری روی قبوض برق خود داشته باشند.
+ * وضعیت پرداخت قبض برق به‌همراه مشخصات مشترک
  *
  * @param billID شناسه قبض
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع PowerBillInfoRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.amount
  */
-export async function powerBillInfo(
+export function powerBillInfo(
   billID: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<PowerBillInfoRes>> {
   return request<PowerBillInfoRes>(URL, { billID }, timeout);
 }

@@ -1,18 +1,23 @@
 /**
- * API.IR TypeScript SDK — استعلام اعضای هیئت مدیره
- * سرویس CompanyMembers: اعضای هیئت مدیره و سهامداران شرکت
+ * API.IR TypeScript SDK
+ * استعلام اعضای هیئت مدیره
  *
  * @see https://api.ir
  */
 
-import { config } from "../config.js";
 import { request, type ApiResult } from "../core.js";
 
 const URL = "https://s.api.ir/api/sw1/CompanyMembers";
 
-/** مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری */
-const DEFAULT_TIMEOUT = config.timeout;
+/** نتیجه‌ی استعلام اعضای هیئت مدیره */
+export interface CompanyMembersRes {
+  /** اعضاء شرکت */
+  boardMembers: BoardMember[];
+  /** سهامدار */
+  shareHolders: Shareholder[];
+}
 
+/** بخشی از نتیجه: BoardMember */
 export interface BoardMember {
   /** کد ملی یا شناسه ملی */
   nationalID: string | null;
@@ -26,6 +31,7 @@ export interface BoardMember {
   roleName: string | null;
 }
 
+/** بخشی از نتیجه: Shareholder */
 export interface Shareholder {
   /** کد ملی یا شناسه ملی */
   nationalID: string | null;
@@ -37,25 +43,16 @@ export interface Shareholder {
   percentage: number;
 }
 
-export interface CompanyMembersRes {
-  /** اعضاء شرکت */
-  boardMembers: BoardMember[];
-  /** سهامدار */
-  shareHolders: Shareholder[];
-}
-
 /**
- * استعلام اعضای هیئت مدیره
- *
- * فهرست اعضای هیئت مدیره یک شرکت یا سازمان را همراه با اطلاعات مربوط به سمت‌ها و وضعیت آنها ارائه می‌دهد. این سرویس برای بررسی ساختار مدیریتی و بازرسین و هیئت مدیره کاربرد دارد.
+ * فهرست اعضای هیئت مدیره و سهامداران شرکت با سمت‌ها
  *
  * @param nationalID شناسه ملی شرکت
- * @param timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس config.timeout (۳۰ ثانیه) — استعلام سبک
- * @returns مقدار data از نوع CompanyMembersRes است
+ * @param timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @returns نتیجه در data، مثل data.boardMembers
  */
-export async function companyMembers(
+export function companyMembers(
   nationalID: string,
-  timeout: number = DEFAULT_TIMEOUT,
+  timeout?: number,
 ): Promise<ApiResult<CompanyMembersRes>> {
   return request<CompanyMembersRes>(URL, { nationalID }, timeout);
 }
